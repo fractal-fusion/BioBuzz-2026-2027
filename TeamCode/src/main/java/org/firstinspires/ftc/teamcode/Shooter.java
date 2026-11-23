@@ -35,7 +35,7 @@ public class Shooter {
     public static double LOWER_THRESHOLD_RPM_OFFSET = 80;
 
     //.setVelocity PIDF values
-    public static double P = 100;
+    public static double P = 150;
     public static double I = 0.15;
     public static double D = 0;
     public static double F = 15;
@@ -45,12 +45,12 @@ public class Shooter {
     public static double GATE_CLOSED_POSITION = 0.13;
 
     //hood variables
-    public static double HOOD_OFFSET = 0.00; //offset so the hood is in the right place
+    public static double HOOD_OFFSET = 0.03; //offset so the hood is flush with the shooter when setHoodPosition(0) is called
     public static double HOOD_MAX_POSITION = 0.36;
 
     //regression variables
-    public static double REGRESSION_RPM_OFFSET = -40;
-    public static double REGRESSION_HOOD_OFFSET = -0.05;
+    public static double REGRESSION_RPM_OFFSET = 500;
+    public static double REGRESSION_HOOD_OFFSET = -0.06;
     public static double REGRESSION_RESTING_RPM = 1500; //lower rpm to keep the shooter running at
 
     //shooter position offset for autoalign
@@ -163,7 +163,7 @@ public class Shooter {
 
     //regression calculation methods
     public double calculateRPMRegression(double distance){
-        return Range.clip(0.0000423963 * Math.pow(distance, 4) - 0.0069645 * Math.pow(distance, 3) + 0.387821 * Math.pow(distance, 2) - 5.55246 * distance + 1502.84812, 1520, 1620);
+        return Range.clip(0.0000423963 * Math.pow(distance, 4) - 0.0069645 * Math.pow(distance, 3) + 0.387821 * Math.pow(distance, 2) - 5.55246 * distance + 1502.84812, 1520, 2000);
     }
 
     public double calculateHoodRegression(double distance){
