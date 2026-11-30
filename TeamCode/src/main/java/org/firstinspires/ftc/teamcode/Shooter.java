@@ -29,28 +29,29 @@ public class Shooter {
 
     public static double RPM_TO_TICKS_PER_SECOND = 28.0 / 60.0; //divide rpm by 60 to get rotations per second, then multiply by 28 since that's the ticks per revolution
     public static double TICKS_PER_SECOND_TO_RPM = 60.0 / 28.0; //inverse of above
+    public static double SHOOTER_GEAR_REDUCTION = 50.0 / 27.0;
 
-    public double currentTargetRPMTicksPerSecond = REGRESSION_RESTING_RPM * RPM_TO_TICKS_PER_SECOND;
+    public double currentTargetRPMTicksPerSecond = REGRESSION_RESTING_RPM * RPM_TO_TICKS_PER_SECOND * SHOOTER_GEAR_REDUCTION;
     public static double TARGET_RPM_TOLERANCE = 10;
     public static double LOWER_THRESHOLD_RPM_OFFSET = 80;
 
     //.setVelocity PIDF values
-    public static double P = 150;
-    public static double I = 0.15;
+    public static double P = 50;
+    public static double I = 0.14;
     public static double D = 0;
-    public static double F = 15;
+    public static double F = 14;
 
     //gate variables
     public static double GATE_OPEN_POSITION = 0.01;
     public static double GATE_CLOSED_POSITION = 0.13;
 
     //hood variables
-    public static double HOOD_OFFSET = 0.03; //offset so the hood is flush with the shooter when setHoodPosition(0) is called
+    public static double HOOD_OFFSET = 0.03; //offset so the hood is in the right place
     public static double HOOD_MAX_POSITION = 0.36;
 
     //regression variables
-    public static double REGRESSION_RPM_OFFSET = 500;
-    public static double REGRESSION_HOOD_OFFSET = -0.06;
+    public static double REGRESSION_RPM_OFFSET = 550;
+    public static double REGRESSION_HOOD_OFFSET = -0.09;
     public static double REGRESSION_RESTING_RPM = 1500; //lower rpm to keep the shooter running at
 
     //shooter position offset for autoalign
@@ -108,16 +109,17 @@ public class Shooter {
         ((DcMotorEx) shooterLeft).setVelocity(REGRESSION_RESTING_RPM * RPM_TO_TICKS_PER_SECOND);
     }
 
+    //multiply everything by shooter gear reduction so RPM dictates the speed of the flywheel, not the motor
     public void setTargetRPM(double RPM) {
-        currentTargetRPMTicksPerSecond = RPM * RPM_TO_TICKS_PER_SECOND;
+        currentTargetRPMTicksPerSecond = RPM * RPM_TO_TICKS_PER_SECOND * SHOOTER_GEAR_REDUCTION;
     }
     public boolean atTargetVelocity() {
-        return ((DcMotorEx) shooterLeft).getVelocity() >= currentTargetRPMTicksPerSecond - (TARGET_RPM_TOLERANCE * RPM_TO_TICKS_PER_SECOND)
-                && ((DcMotorEx) shooterRight).getVelocity() >= currentTargetRPMTicksPerSecond - (TARGET_RPM_TOLERANCE * RPM_TO_TICKS_PER_SECOND);
+        return ((DcMotorEx) shooterLeft).getVelocity() >= currentTargetRPMTicksPerSecond - (TARGET_RPM_TOLERANCE * RPM_TO_TICKS_PER_SECOND * SHOOTER_GEAR_REDUCTION)
+                && ((DcMotorEx) shooterRight).getVelocity() >= currentTargetRPMTicksPerSecond - (TARGET_RPM_TOLERANCE * RPM_TO_TICKS_PER_SECOND * SHOOTER_GEAR_REDUCTION);
     }
     public boolean atLowerThresholdVelocity() {
-        return ((DcMotorEx) shooterLeft).getVelocity() <= (currentTargetRPMTicksPerSecond - (LOWER_THRESHOLD_RPM_OFFSET * RPM_TO_TICKS_PER_SECOND))
-                && ((DcMotorEx) shooterRight).getVelocity() <= (currentTargetRPMTicksPerSecond - (LOWER_THRESHOLD_RPM_OFFSET * RPM_TO_TICKS_PER_SECOND));
+        return ((DcMotorEx) shooterLeft).getVelocity() <= (currentTargetRPMTicksPerSecond - (LOWER_THRESHOLD_RPM_OFFSET * RPM_TO_TICKS_PER_SECOND * SHOOTER_GEAR_REDUCTION))
+                && ((DcMotorEx) shooterRight).getVelocity() <= (currentTargetRPMTicksPerSecond - (LOWER_THRESHOLD_RPM_OFFSET * RPM_TO_TICKS_PER_SECOND * SHOOTER_GEAR_REDUCTION));
     }
 
     public void updateShooterThreshold(){
@@ -163,11 +165,11 @@ public class Shooter {
 
     //regression calculation methods
     public double calculateRPMRegression(double distance){
-        return Range.clip(0.0000423963 * Math.pow(distance, 4) - 0.0069645 * Math.pow(distance, 3) + 0.387821 * Math.pow(distance, 2) - 5.55246 * distance + 1502.84812, 1520, 2000);
+        return (Range.clip(0.0000423963 * Math.pow(distance, 4) - 0.0069645 * Math.pow(distance, 3) + 0.387821 * Math.pow(distance, 2) - 5.55246 * distance + 1502.84812, 1520, 2050) + REGRESSION_RPM_OFFSET);
     }
 
     public double calculateHoodRegression(double distance){
-        return Range.clip(0.000000605274 * Math.pow(distance, 4) - 0.000105842 * Math.pow(distance, 3) + 0.0065738 * Math.pow(distance, 2) - 0.166008 * distance + 1.6127, 0.00, 0.31);
+        return Range.clip(0.000000605274 * Math.pow(distance, 4) - 0.000105842 * Math.pow(distance, 3) + 0.0065738 * Math.pow(distance, 2) - 0.166008 * distance + 1.6127, 0.00, 0.31) + REGRESSION_HOOD_OFFSET;
     }
 
     //variable getters
