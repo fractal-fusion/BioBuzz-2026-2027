@@ -32,6 +32,8 @@ public class Drivetrain {
 
     //current goal pose
     private Pose currentGoalPose = TeleopPoseManager.matchUpwardsGoalPose; //default will be red
+    private Pose currentAutoAlignGoalPose = TeleopPoseManager.matchUpwardsAutoAlignGoalPose; //default will be red
+
 
     //gamepads for rising edge detector
     public Gamepad currentGamepad = new Gamepad();
@@ -188,15 +190,20 @@ public class Drivetrain {
     public void updateCurrentGoalPose(Pose currentPose){
         if (currentPose.y() > 70.75){
             currentGoalPose = TeleopPoseManager.matchUpwardsGoalPose;
+            currentAutoAlignGoalPose = TeleopPoseManager.matchUpwardsAutoAlignGoalPose;
         }
         else{
             currentGoalPose = TeleopPoseManager.matchDownwardsGoalPose;
+            currentAutoAlignGoalPose = TeleopPoseManager.matchDownwardsAutoAlignGoalPose;
         }
     }
     public Pose getCurrentGoalPose(){
         return currentGoalPose;
     }
 
+    public Pose getCurrentAutoAlignGoalPose(){
+        return currentAutoAlignGoalPose;
+    }
 }
 
 

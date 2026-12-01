@@ -46,7 +46,7 @@ public class productionOpmode extends LinearOpMode {
             //GAMEPAD 1 CONTROLS
             if (gamepad1.a){
                 //autoalign
-                drivetrain.driveAutoAlign(gamepad1, drivetrain.autoAlignTwoStageProportionalController(-drivetrain.calculateOdoGoalBearing(drivetrain.calculatePollenShooterPose(follower.pose(), Shooter.POLLEN_X_OFFSET, Shooter.POLLEN_Y_OFFSET), drivetrain.getCurrentGoalPose())));
+                drivetrain.driveAutoAlign(gamepad1, drivetrain.autoAlignTwoStageProportionalController(-drivetrain.calculateOdoGoalBearing(drivetrain.calculatePollenShooterPose(follower.pose(), Shooter.POLLEN_X_OFFSET, Shooter.POLLEN_Y_OFFSET), drivetrain.getCurrentAutoAlignGoalPose())));
             }
             else if (gamepad1.x){
                 drivetrain.resetIMU();
@@ -150,7 +150,7 @@ public class productionOpmode extends LinearOpMode {
             joinedTelemetry.addData("shooter velocity", shooter.shooterLeftGetVelocity());
 
             //TODO: comment this to see regression velocity
-            joinedTelemetry.addData("target velocity", Shooter.staticRPM * Shooter.SHOOTER_GEAR_REDUCTION);
+//            joinedTelemetry.addData("target velocity", Shooter.staticRPM * Shooter.SHOOTER_GEAR_REDUCTION);
             //TODO: uncomment this to see regression velocity
             joinedTelemetry.addData("target velocity", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())) * Shooter.SHOOTER_GEAR_REDUCTION);
 

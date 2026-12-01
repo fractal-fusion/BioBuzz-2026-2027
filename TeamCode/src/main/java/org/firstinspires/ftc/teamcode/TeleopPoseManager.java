@@ -45,18 +45,28 @@ public class TeleopPoseManager {
     public static double RED_UPWARDS_GOAL_X = 57.75;
     public static double RED_UPWARDS_GOAL_Y = 85.75;
 
+    public static double RED_AUTOALIGN_UPWARDS_GOAL_X = 57.75;
+    public static double RED_AUTOALIGN_UPWARDS_GOAL_Y = 88.5;
+
     public static Pose RED_UPWARDS_GOAL_POSITION = poseFactory.of(RED_UPWARDS_GOAL_X, RED_UPWARDS_GOAL_Y, 0);
     public static Pose RED_DOWNWARDS_GOAL_POSITION = poseFactory.mirrorY(70.75).of(RED_UPWARDS_GOAL_X, RED_UPWARDS_GOAL_Y, 0);
     public static Pose BLUE_UPWARDS_GOAL_POSITION = poseFactory.mirrorX(70.75).of(RED_UPWARDS_GOAL_X, RED_UPWARDS_GOAL_Y, 0);
     public static Pose BLUE_DOWNWARDS_GOAL_POSITION = poseFactory.mirrorX(70.75).mirrorY(70.75).of(RED_UPWARDS_GOAL_X, RED_UPWARDS_GOAL_Y, 0);
 
 
+    public static Pose RED_AUTOALIGN_UPWARDS_GOAL_POSITION = poseFactory.of(RED_AUTOALIGN_UPWARDS_GOAL_X, RED_AUTOALIGN_UPWARDS_GOAL_Y, 0);
+    public static Pose RED_AUTOALIGN_DOWNWARDS_GOAL_POSITION = poseFactory.mirrorY(70.75).of(RED_AUTOALIGN_UPWARDS_GOAL_X, RED_AUTOALIGN_UPWARDS_GOAL_Y, 0);
+    public static Pose BLUE_AUTOALIGN_UPWARDS_GOAL_POSITION = poseFactory.mirrorX(70.75).of(RED_AUTOALIGN_UPWARDS_GOAL_X, RED_AUTOALIGN_UPWARDS_GOAL_Y, 0);
+    public static Pose BLUE_AUTOALIGN_DOWNWARDS_GOAL_POSITION = poseFactory.mirrorX(70.75).mirrorY(70.75).of(RED_AUTOALIGN_UPWARDS_GOAL_X, RED_AUTOALIGN_UPWARDS_GOAL_Y, 0);
 
     //define where team-specific poses are stored
     //start on red in case teleop is started without first starting auto
     public static Pose matchUpwardsGoalPose = RED_UPWARDS_GOAL_POSITION;
-
     public static Pose matchDownwardsGoalPose = RED_DOWNWARDS_GOAL_POSITION;
+
+    public static Pose matchUpwardsAutoAlignGoalPose = RED_AUTOALIGN_UPWARDS_GOAL_POSITION;
+    public static Pose matchDownwardsAutoAlignGoalPose = RED_AUTOALIGN_DOWNWARDS_GOAL_POSITION;
+
 
     //initalize and store the team-specific poses into the correct storage variables, as well as store the current pose
     public static void initializeTeleopPoses(Team team, Pose currentpose){
@@ -65,10 +75,16 @@ public class TeleopPoseManager {
         if (currentTeam == Team.BLUE) {
             matchUpwardsGoalPose = BLUE_UPWARDS_GOAL_POSITION;
             matchDownwardsGoalPose = BLUE_DOWNWARDS_GOAL_POSITION;
+
+            matchUpwardsAutoAlignGoalPose = BLUE_AUTOALIGN_UPWARDS_GOAL_POSITION;
+            matchDownwardsAutoAlignGoalPose = BLUE_AUTOALIGN_DOWNWARDS_GOAL_POSITION;
         }
         else if (currentTeam == Team.RED) {
             matchUpwardsGoalPose = RED_UPWARDS_GOAL_POSITION;
             matchDownwardsGoalPose = RED_DOWNWARDS_GOAL_POSITION;
+
+            matchUpwardsAutoAlignGoalPose = RED_AUTOALIGN_UPWARDS_GOAL_POSITION;
+            matchDownwardsAutoAlignGoalPose = RED_AUTOALIGN_DOWNWARDS_GOAL_POSITION;
         }
 
         currentPose = currentpose;
