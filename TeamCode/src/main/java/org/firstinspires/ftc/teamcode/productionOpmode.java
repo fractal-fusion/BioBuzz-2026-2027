@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import android.graphics.Paint;
-
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.JoinedTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
@@ -19,7 +17,7 @@ public class productionOpmode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         //panels telemetry
-        TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+        JoinedTelemetry joinedTelemetry = new JoinedTelemetry(PanelsTelemetry.INSTANCE.getFtcTelemetry(), telemetry);
 
         //manual hood variables //TODO: REMOVE
         double increment = 0.01;
@@ -107,21 +105,25 @@ public class productionOpmode extends LinearOpMode {
 
             //SHOOTER VELOCITY LOGIC
             if (shooter.isOn()){
+                //TODO: comment this to turn on regression
 //                shooter.setTargetRPM(Shooter.staticRPM);
+
+  //             TODO: uncomment this to turn on regression
                 shooter.setTargetRPM(shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
                 shooter.setHoodPosition(shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
+
                 shooter.updateShooterVelocity();
             }
             else {
+//                TODO: uncomment this to turn on regression
                 shooter.setTargetRPM(shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
                 shooter.setHoodPosition(shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
                 shooter.updateShooterVelocity();
+
+                //TODO: comment this to turn on regression
 //                shooter.turnOff();
-                //or keep shooter on at a lower rpm
-//                shooter.turnOffRestingRpm();
-//                shooter.setGatePosition(Shooter.GATE_CLOSED_POSITION);
+
                 shooter.setGatePosition(Shooter.GATE_CLOSED_POSITION);
-//                shooter.setHoodPosition(0);
             }
 
             //manual hood control TODO:REMOVE
@@ -136,35 +138,38 @@ public class productionOpmode extends LinearOpMode {
 //            else if (!gamepad2.right_bumper && !gamepad2.left_bumper && pressed){
 //                pressed = false;
 //            }
-//
 //            testPosition = Math.max(0, Math.min(testPosition, 0.36));
+//
 //
 //            shooter.setHoodPosition(testPosition);
 
 
             //telemetry
-            telemetry.addData("servopos:", testPosition);
+            joinedTelemetry.addData("servopos:", testPosition);
 
-            panelsTelemetry.addData("shooter velocity", shooter.shooterLeftGetVelocity());
-            panelsTelemetry.addData("target velocity", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
-            telemetry.addData("shooter velocity:", shooter.shooterLeftGetVelocity());
+            joinedTelemetry.addData("shooter velocity", shooter.shooterLeftGetVelocity());
 
-            telemetry.addData("shooter regression velocity:", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
-            telemetry.addData("shooter regression hood:", shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
+            //TODO: comment this to see regression velocity
+            joinedTelemetry.addData("target velocity", Shooter.staticRPM * Shooter.SHOOTER_GEAR_REDUCTION);
+            //TODO: uncomment this to see regression velocity
+            joinedTelemetry.addData("target velocity", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())) * Shooter.SHOOTER_GEAR_REDUCTION);
 
-            telemetry.addData("current pose:", follower.pose());
-            telemetry.addData("current angle:", Math.toDegrees(follower.pose().heading()));
-            telemetry.addData("current bearing:", Math.toDegrees(drivetrain.calculateOdoGoalBearing(follower.pose(), drivetrain.getCurrentGoalPose())));
+            joinedTelemetry.addData("shooter regression velocity:", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
+            joinedTelemetry.addData("shooter regression hood:", shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
 
-            telemetry.addData("current distance:", drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose()));
-            telemetry.addData("currentGoal", drivetrain.getCurrentGoalPose());
+            joinedTelemetry.addData("current pose:", follower.pose());
+            joinedTelemetry.addData("current angle:", Math.toDegrees(follower.pose().heading()));
+            joinedTelemetry.addData("current bearing:", Math.toDegrees(drivetrain.calculateOdoGoalBearing(follower.pose(), drivetrain.getCurrentGoalPose())));
+
+            joinedTelemetry.addData("current distance:", drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose()));
+            joinedTelemetry.addData("currentGoal", drivetrain.getCurrentGoalPose());
 
 
             //update everything
 
             //update all telemetry
-            telemetry.update();
-            panelsTelemetry.update(telemetry);
+            joinedTelemetry.update();
+//            panelsTelemetry.update(telemetry);
 
             //update drivetrain imu for field centric
             drivetrain.updateIMU();
@@ -185,9 +190,6 @@ public class productionOpmode extends LinearOpMode {
 
             //update follower on panels
             Drawing.drawDebug(follower);
-
-            telemetry.update();
-
         }
     }
 }

@@ -36,7 +36,7 @@ public class Shooter {
     public static double LOWER_THRESHOLD_RPM_OFFSET = 80;
 
     //.setVelocity PIDF values
-    public static double P = 50;
+    public static double P = 85;
     public static double I = 0.14;
     public static double D = 0;
     public static double F = 14;
@@ -50,8 +50,8 @@ public class Shooter {
     public static double HOOD_MAX_POSITION = 0.36;
 
     //regression variables
-    public static double REGRESSION_RPM_OFFSET = 550;
-    public static double REGRESSION_HOOD_OFFSET = -0.09;
+    public static double REGRESSION_RPM_OFFSET = -30;
+    public static double REGRESSION_HOOD_OFFSET = 0;
     public static double REGRESSION_RESTING_RPM = 1500; //lower rpm to keep the shooter running at
 
     //shooter position offset for autoalign
@@ -165,11 +165,11 @@ public class Shooter {
 
     //regression calculation methods
     public double calculateRPMRegression(double distance){
-        return (Range.clip(0.0000423963 * Math.pow(distance, 4) - 0.0069645 * Math.pow(distance, 3) + 0.387821 * Math.pow(distance, 2) - 5.55246 * distance + 1502.84812, 1520, 2050) + REGRESSION_RPM_OFFSET);
+        return Range.clip(-0.00124981 * Math.pow(distance, 4) + 0.197019 * Math.pow(distance, 3) - 11.30947 * Math.pow(distance, 2) + 291.60988 * distance - 877.66203, 2000, 2300 + REGRESSION_RPM_OFFSET);
     }
 
     public double calculateHoodRegression(double distance){
-        return Range.clip(0.000000605274 * Math.pow(distance, 4) - 0.000105842 * Math.pow(distance, 3) + 0.0065738 * Math.pow(distance, 2) - 0.166008 * distance + 1.6127, 0.00, 0.31) + REGRESSION_HOOD_OFFSET;
+        return Range.clip(3.07166e-7 * Math.pow(distance, 4) - 0.000060692 * Math.pow(distance, 3) + 0.00435651 * Math.pow(distance, 2) - 0.130321 * distance + 1.45948, 0.08, 0.2) + REGRESSION_HOOD_OFFSET;
     }
 
     //variable getters
