@@ -37,7 +37,7 @@ public class Shooter {
 
     //.setVelocity PIDF values
     public static double P = 85;
-    public static double I = 0.14;
+    public static double I = 0;
     public static double D = 0;
     public static double F = 14;
 

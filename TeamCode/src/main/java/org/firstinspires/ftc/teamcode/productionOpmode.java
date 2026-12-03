@@ -126,7 +126,7 @@ public class productionOpmode extends LinearOpMode {
                 shooter.setGatePosition(Shooter.GATE_CLOSED_POSITION);
             }
 
-            //manual hood control TODO:REMOVE
+//            manual hood control TODO:REMOVE
 //            if(gamepad2.right_bumper && !gamepad2.left_bumper && !pressed){
 //                testPosition += increment;
 //                pressed = true;
