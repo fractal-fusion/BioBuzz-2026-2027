@@ -46,7 +46,7 @@ public class blueAutoDepot extends LinearOpMode {
     public static double SECOND_SHOOT_X = 52.72;
 
     public static double SHOOT_SECOND_FLOWER_ANGLE = 261;
-    public static double FIRST_REV_UP_WAIT_TIME_MS = 2100;
+    public static double FIRST_REV_UP_WAIT_TIME_MS = 1850;
     public static double SECOND_REV_UP_WAIT_TIME_MS = 400;
     public static double THIRD_REV_UP_WAIT_TIME_MS = 400;
     public static double FOURTH_REV_UP_WAIT_TIME_MS = 400;
@@ -244,7 +244,7 @@ public class blueAutoDepot extends LinearOpMode {
 
                                 //shoot first flower
                                 shooter.setRPM(2200),
-                                shooter.setHood(0.175),
+                                shooter.setHood(0.165),
                                 shooter.openGate(),
                                 waitMs(THIRD_REV_UP_WAIT_TIME_MS),
                                 intake.turnOnIntake(),
@@ -273,7 +273,7 @@ public class blueAutoDepot extends LinearOpMode {
 
                                 //shoot second flower
                                 shooter.setRPM(2200),
-                                shooter.setHood(0.175),
+                                shooter.setHood(0.165),
                                 shooter.openGate(),
                                 waitMs(FOURTH_REV_UP_WAIT_TIME_MS),
                                 intake.turnOnIntake(),

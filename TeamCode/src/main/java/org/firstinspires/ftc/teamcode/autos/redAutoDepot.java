@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.autos;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.JoinedTelemetry;
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -28,10 +30,10 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class redAutoDepot extends LinearOpMode {
     //define poses
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    public static double FIRST_FLOWER_Y = 48.6335;
+    public static double FIRST_FLOWER_Y = 51.6335;
     public static double FIRST_FLOWER_X = 5.5;
     public static double SECOND_FLOWER_Y = 131.5;
-    public static double SECOND_FLOWER_X = 42.2;
+    public static double SECOND_FLOWER_X = 40.2;
     public static double SHIMMY_OFFSET_BACKWARD = 2;
     public static double SHIMMY_OFFSET_FORWARD_FIRST_FLOWER = 1.1;
     public static double SHIMMY_OFFSET_FORWARD_SECOND_FLOWER = 0.6;
@@ -43,7 +45,7 @@ public class redAutoDepot extends LinearOpMode {
     public static double SECOND_SHOOT_X = 52.72;
 
     public static double SHOOT_SECOND_FLOWER_ANGLE = 261;
-    public static double FIRST_REV_UP_WAIT_TIME_MS = 1500;
+    public static double FIRST_REV_UP_WAIT_TIME_MS = 1850;
     public static double SECOND_REV_UP_WAIT_TIME_MS = 400;
     public static double THIRD_REV_UP_WAIT_TIME_MS = 400;
     public static double FOURTH_REV_UP_WAIT_TIME_MS = 400;
@@ -85,7 +87,7 @@ public class redAutoDepot extends LinearOpMode {
     private final Pose intakeSecondFlowerControl1 = poseFactory.of(48.2351, 111.8873, 0);
     private final Pose goToShootSecondFlowerStart = poseFactory.of(49.1517, 130.1241, 270);
     private final Pose goToShootSecondFlower = poseFactory.of(SECOND_SHOOT_X, SECOND_SHOOT_Y, SHOOT_SECOND_FLOWER_ANGLE);
-    private final Pose goToShootSecondFlowerControl1 = poseFactory.of(54.0167, 119.8707, 0);
+    private final Pose goToShootSecondFlowerControl1 = poseFactory.of(52.0167, 119.8707, 0);
     private final Pose park = poseFactory.of(10.232, 118.4468, 177.7608);
     private final Pose parkControl1 = poseFactory.of(52.0519, 114.9289, 0);
 
@@ -178,8 +180,8 @@ public class redAutoDepot extends LinearOpMode {
                         TeleopPoseManager.initializeTeleop(TeleopPoseManager.Team.RED, follower.pose()),
                         sequential(
                                 //shoot preloads
-                                shooter.setRPM(1585),
-                                shooter.setHood(0.265),
+                                shooter.setRPM(2280),
+                                shooter.setHood(0.178),
                                 shooter.openGate(),
                                 waitMs(FIRST_REV_UP_WAIT_TIME_MS),
                                 intake.turnOnIntakeSlow(),
@@ -200,15 +202,15 @@ public class redAutoDepot extends LinearOpMode {
                                 //go to shoot depot
                                 parallel(
                                         follow(follower, goToShootDepot()),
-                                        shooter.setRPM(1585),
-                                        shooter.setHood(0.260)
+                                        shooter.setRPM(2200),
+                                        shooter.setHood(0.165)
                                 ),
                                 intake.turnOffIntake(),
                                 //shoot depot
                                 shooter.openGate(),
                                 waitMs(TIP_WAIT_TIME_MS),
                                 waitMs(SECOND_REV_UP_WAIT_TIME_MS),
-                                intake.turnOnIntakeSlow(),
+                                intake.turnOnIntake(),
                                 waitMs(SHOOTING_WAIT_TIME_MS_2),
                                 shooter.closeGate(),
 
@@ -240,11 +242,11 @@ public class redAutoDepot extends LinearOpMode {
                                 //            follow(follower, backUpToShootFirstFlower()),
 
                                 //shoot first flower
-                                shooter.setRPM(1585),
-                                shooter.setHood(0.260),
+                                shooter.setRPM(2200),
+                                shooter.setHood(0.165),
                                 shooter.openGate(),
                                 waitMs(THIRD_REV_UP_WAIT_TIME_MS),
-                                intake.turnOnIntakeSlow(),
+                                intake.turnOnIntake(),
                                 waitMs(SHOOTING_WAIT_TIME_MS_2),
                                 shooter.closeGate(),
 
@@ -269,11 +271,11 @@ public class redAutoDepot extends LinearOpMode {
                                 intake.turnOffIntake(),
 
                                 //shoot second flower
-                                shooter.setRPM(1585),
-                                shooter.setHood(0.260),
+                                shooter.setRPM(2200),
+                                shooter.setHood(0.165),
                                 shooter.openGate(),
                                 waitMs(FOURTH_REV_UP_WAIT_TIME_MS),
-                                intake.turnOnIntakeSlow(),
+                                intake.turnOnIntake(),
                                 waitMs(SHOOTING_WAIT_TIME_MS),
                                 shooter.closeGate(),
 
@@ -281,6 +283,9 @@ public class redAutoDepot extends LinearOpMode {
                                 follow(follower, park())
                         )
                 );
+
+        JoinedTelemetry joinedTelemetry = new JoinedTelemetry(PanelsTelemetry.INSTANCE.getFtcTelemetry(), telemetry);
+
         waitForStart();
 
         // Schedule the sequence when the OpMode starts
@@ -291,6 +296,16 @@ public class redAutoDepot extends LinearOpMode {
 
             // Run the scheduler each loop
             Scheduler.execute();
+
+            //telemetry
+            joinedTelemetry.addData("shooter velocity", shooter.shooterLeftGetVelocity());
+
+            //TODO: comment this to see regression velocity
+//            joinedTelemetry.addData("target velocity", Shooter.staticRPM * Shooter.SHOOTER_GEAR_REDUCTION);
+            //TODO: uncomment this to see regression velocity
+            joinedTelemetry.addData("target velocity", shooter.currentTargetRPMTicksPerSecond * Shooter.TICKS_PER_SECOND_TO_RPM);
+            joinedTelemetry.update();
+
         }
     }
 }

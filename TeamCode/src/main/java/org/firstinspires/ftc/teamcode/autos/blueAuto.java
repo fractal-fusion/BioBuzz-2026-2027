@@ -9,6 +9,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
@@ -23,6 +24,7 @@ import org.firstinspires.ftc.teamcode.TeleopPoseManager;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Configurable
+@Disabled
 @Autonomous(name = "\uD83D\uDD35 blueAuto")
 public class blueAuto extends LinearOpMode {
     //define poses
