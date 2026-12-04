@@ -8,6 +8,8 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.JoinedTelemetry;
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -32,7 +34,7 @@ public class blueAutoDepot extends LinearOpMode {
     public static double FIRST_FLOWER_Y = 51.6335;
     public static double FIRST_FLOWER_X = 5.5;
     public static double SECOND_FLOWER_Y = 131.5;
-    public static double SECOND_FLOWER_X = 38.2;
+    public static double SECOND_FLOWER_X = 40.2;
     public static double SHIMMY_OFFSET_BACKWARD = 2;
     public static double SHIMMY_OFFSET_FORWARD_FIRST_FLOWER = 1.1;
     public static double SHIMMY_OFFSET_FORWARD_SECOND_FLOWER = 0.6;
@@ -180,7 +182,7 @@ public class blueAutoDepot extends LinearOpMode {
                         sequential(
                                 //shoot preloads
                                 shooter.setRPM(2280),
-                                shooter.setHood(0.168),
+                                shooter.setHood(0.178),
                                 shooter.openGate(),
                                 waitMs(FIRST_REV_UP_WAIT_TIME_MS),
                                 intake.turnOnIntakeSlow(),
@@ -209,7 +211,7 @@ public class blueAutoDepot extends LinearOpMode {
                                 shooter.openGate(),
                                 waitMs(TIP_WAIT_TIME_MS),
                                 waitMs(SECOND_REV_UP_WAIT_TIME_MS),
-                                intake.turnOnIntakeSlow(),
+                                intake.turnOnIntake(),
                                 waitMs(SHOOTING_WAIT_TIME_MS_2),
                                 shooter.closeGate(),
 
@@ -242,10 +244,10 @@ public class blueAutoDepot extends LinearOpMode {
 
                                 //shoot first flower
                                 shooter.setRPM(2200),
-                                shooter.setHood(0.165),
+                                shooter.setHood(0.175),
                                 shooter.openGate(),
                                 waitMs(THIRD_REV_UP_WAIT_TIME_MS),
-                                intake.turnOnIntakeSlow(),
+                                intake.turnOnIntake(),
                                 waitMs(SHOOTING_WAIT_TIME_MS_2),
                                 shooter.closeGate(),
 
@@ -271,10 +273,10 @@ public class blueAutoDepot extends LinearOpMode {
 
                                 //shoot second flower
                                 shooter.setRPM(2200),
-                                shooter.setHood(0.155),
+                                shooter.setHood(0.175),
                                 shooter.openGate(),
                                 waitMs(FOURTH_REV_UP_WAIT_TIME_MS),
-                                intake.turnOnIntakeSlow(),
+                                intake.turnOnIntake(),
                                 waitMs(SHOOTING_WAIT_TIME_MS),
                                 shooter.closeGate(),
 
@@ -282,6 +284,9 @@ public class blueAutoDepot extends LinearOpMode {
                                 follow(follower, park())
                         )
                 );
+
+        JoinedTelemetry joinedTelemetry = new JoinedTelemetry(PanelsTelemetry.INSTANCE.getFtcTelemetry(), telemetry);
+
         waitForStart();
 
         // Schedule the sequence when the OpMode starts
@@ -292,6 +297,16 @@ public class blueAutoDepot extends LinearOpMode {
 
             // Run the scheduler each loop
             Scheduler.execute();
+
+            //telemetry
+            joinedTelemetry.addData("shooter velocity", shooter.shooterLeftGetVelocity());
+
+            //TODO: comment this to see regression velocity
+//            joinedTelemetry.addData("target velocity", Shooter.staticRPM * Shooter.SHOOTER_GEAR_REDUCTION);
+            //TODO: uncomment this to see regression velocity
+            joinedTelemetry.addData("target velocity", shooter.currentTargetRPMTicksPerSecond * Shooter.TICKS_PER_SECOND_TO_RPM);
+            joinedTelemetry.update();
+
         }
     }
 }
