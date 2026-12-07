@@ -83,6 +83,11 @@ public class testOpmode extends LinearOpMode {
 //                shooter.turnOffShooting();
 //            }
 
+            //gamepad1 dpad up to set the shooter position back to zero
+            if (gamepad1.dpad_up)
+            {
+                shooter.setHoodPosition(0);
+            }
 
             if(gamepad1.right_bumper && !gamepad1.left_bumper && !pressed){
                 testPosition += increment;

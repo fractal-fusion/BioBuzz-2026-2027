@@ -30,7 +30,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class redAutoDepot extends LinearOpMode {
     //define poses
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    public static double FIRST_FLOWER_Y = 51.6335;
+    public static double FIRST_FLOWER_Y = 50.6335;
     public static double FIRST_FLOWER_X = 5.5;
     public static double SECOND_FLOWER_Y = 131.5;
     public static double SECOND_FLOWER_X = 40.2;
@@ -180,8 +180,8 @@ public class redAutoDepot extends LinearOpMode {
                         TeleopPoseManager.initializeTeleop(TeleopPoseManager.Team.RED, follower.pose()),
                         sequential(
                                 //shoot preloads
-                                shooter.setRPM(2280),
-                                shooter.setHood(0.178),
+                                shooter.setRPM(2200),
+                                shooter.setHood(0.195),
                                 shooter.openGate(),
                                 waitMs(FIRST_REV_UP_WAIT_TIME_MS),
                                 intake.turnOnIntakeSlow(),
@@ -202,8 +202,8 @@ public class redAutoDepot extends LinearOpMode {
                                 //go to shoot depot
                                 parallel(
                                         follow(follower, goToShootDepot()),
-                                        shooter.setRPM(2200),
-                                        shooter.setHood(0.165)
+                                        shooter.setRPM(2180),
+                                        shooter.setHood(0.195)
                                 ),
                                 intake.turnOffIntake(),
                                 //shoot depot
@@ -242,8 +242,8 @@ public class redAutoDepot extends LinearOpMode {
                                 //            follow(follower, backUpToShootFirstFlower()),
 
                                 //shoot first flower
-                                shooter.setRPM(2200),
-                                shooter.setHood(0.165),
+                                shooter.setRPM(2180),
+                                shooter.setHood(0.195),
                                 shooter.openGate(),
                                 waitMs(THIRD_REV_UP_WAIT_TIME_MS),
                                 intake.turnOnIntake(),
@@ -271,8 +271,8 @@ public class redAutoDepot extends LinearOpMode {
                                 intake.turnOffIntake(),
 
                                 //shoot second flower
-                                shooter.setRPM(2200),
-                                shooter.setHood(0.165),
+                                shooter.setRPM(2180),
+                                shooter.setHood(0.195),
                                 shooter.openGate(),
                                 waitMs(FOURTH_REV_UP_WAIT_TIME_MS),
                                 intake.turnOnIntake(),
