@@ -165,7 +165,8 @@ public class Shooter {
 
     //regression calculation methods
     public double calculateRPMRegression(double distance){
-        return Range.clip(-0.00124949 * Math.pow(distance, 4) + 0.196928 * Math.pow(distance, 3) - 11.30138 * Math.pow(distance, 2) + 291.32578 * distance - 874.21005, 2000, 2300) + REGRESSION_RPM_OFFSET;
+//        return Range.clip(-0.00124949 * Math.pow(distance, 4) + 0.196928 * Math.pow(distance, 3) - 11.30138 * Math.pow(distance, 2) + 291.32578 * distance - 874.21005, 2000, 2300) + REGRESSION_RPM_OFFSET
+        return Range.clip(-0.00292313 * Math.pow(distance, 4) + 0.48883 * Math.pow(distance, 3) - 29.99342 * Math.pow(distance, 2) + 811.5082 * distance - 6182.62549, 2000, 2300) + REGRESSION_RPM_OFFSET;
     }
 
     public double calculateHoodRegression(double distance){
