@@ -38,9 +38,10 @@ public class testOpmode extends LinearOpMode {
 
         //Intake intake = new Intake(this);
 
-        Shooter shooter = new Shooter(this);
-        Drivetrain drivetrain = new Drivetrain( this);
-        Intake intake = new Intake(this);
+        //Shooter shooter = new Shooter(this);
+        //Drivetrain drivetrain = new Drivetrain( this);
+        //Intake intake = new Intake(this);
+        Turret turret = new Turret(this);
 
 //        testServo1 = hardwareMap.get(CRServo.class, testServo1Name);
 //        testServo2 = hardwareMap.get(CRServo.class, testServo2Nam
@@ -49,9 +50,9 @@ public class testOpmode extends LinearOpMode {
 //        testMotor1 = hardwareMap.get(DcMotor.class, testMotor1Name);
 //        testMotor2 = hardwareMap.get(DcMotor.class, testMotor2Name);
 
-        testServo = hardwareMap.get(Servo.class, testServoName);
+        //testServo = hardwareMap.get(Servo.class, testServoName);
 
-        testServo.setDirection(Servo.Direction.REVERSE);
+        //testServo.setDirection(Servo.Direction.REVERSE);
 
 
         waitForStart();
@@ -63,7 +64,7 @@ public class testOpmode extends LinearOpMode {
 
 //            drivetrain.drive(gamepad1);
 
-            if (gamepad1.a){
+           /* if (gamepad1.a){
                 intake.intakePollen();
             }
             else if (gamepad1.b) {
@@ -100,14 +101,17 @@ public class testOpmode extends LinearOpMode {
             else if (!gamepad1.right_bumper && !gamepad1.left_bumper && pressed){
                 pressed = false;
             }
+*/
+            //turns turret with gmpd 2 right stick
+            turret.testTurn(gamepad2);
+            telemetry.addData("turretTurnRate:", gamepad2.right_stick_x);
+            //testPosition = Math.max(0, Math.min(testPosition, 1));
 
-            testPosition = Math.max(0, Math.min(testPosition, 1));
+            //testServo.setPosition(testPosition);
 
-            testServo.setPosition(testPosition);
-
-            telemetry.addData("servopos:", testPosition);
-            telemetry.addData("shooter regression velocity:", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose())) + Shooter.REGRESSION_RPM_OFFSET);
-            telemetry.addData("shooter regression hood:", shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose()) + Shooter.HOOD_OFFSET));
+            //telemetry.addData("servopos:", testPosition);
+            //telemetry.addData("shooter regression velocity:", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose())) + Shooter.REGRESSION_RPM_OFFSET);
+            //telemetry.addData("shooter regression hood:", shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose()) + Shooter.HOOD_OFFSET));
             telemetry.update();
 
         }
