@@ -102,9 +102,19 @@ public class testOpmode extends LinearOpMode {
                 pressed = false;
             }
 */
+
             //turns turret with gmpd 2 right stick
-            turret.testTurn(gamepad2);
+//            turret.testTurn(gamepad2);
+
+            if (gamepad1.dpad_up){
+                turret.spinToTargetAngle(180);
+            }
+
             telemetry.addData("turretTurnRate:", gamepad2.right_stick_x);
+            telemetry.addData("currentAngle:", turret.getCurrentAngle());
+
+            turret.updateCurrentAngle();
+
             //testPosition = Math.max(0, Math.min(testPosition, 1));
 
             //testServo.setPosition(testPosition);

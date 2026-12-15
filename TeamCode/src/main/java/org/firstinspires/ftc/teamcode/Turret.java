@@ -1,21 +1,21 @@
 package org.firstinspires.ftc.teamcode;
-import com.pedropathing.math.Pose;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.IMU;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 public class Turret {
     //two continuous servos for rotation
     public CRServo turretLeft;
     public CRServo turretRight;
     public DcMotorEx turretEncoder;
-    public IMU imu;
-    private double botHeading;
+
+    private TurretPIDController turretPID = new TurretPIDController(10, 0, 0);
+    public double currentAngle = 0;
+    private double encoderRotationsPerTurretRotation = 5;
+
+
     private OpMode opMode;
     private Gamepad currentGamepad = new Gamepad();
     private Gamepad previousGamepad = new Gamepad();
@@ -24,26 +24,32 @@ public class Turret {
         //spinning servos clockwise will turn the turret counterclockwise so they are reversed
         this.opMode = linearopmode;
 
-        turretLeft = opMode.hardwareMap.get(CRServo.class, "leftcont");
-        turretRight = opMode.hardwareMap.get(CRServo.class, "rightcont");
-        turretEncoder = opMode.hardwareMap.get(DcMotorEx.class, "encoder");
+        turretLeft = opMode.hardwareMap.get(CRServo.class, "leftturret");
+        turretRight = opMode.hardwareMap.get(CRServo.class, "rightturret");
+        turretEncoder = opMode.hardwareMap.get(DcMotorEx.class, "shooterright"); //shares an encoder port with this motor
 
         turretLeft.setDirection(CRServo.Direction.REVERSE);
         turretRight.setDirection(CRServo.Direction.REVERSE);
 
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        turretEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
     }
 
+    public void spinToTargetAngle(double targetAngle){
+        double output = turretPID.updateLoop(targetAngle, currentAngle);
 
-
-    public double calculateTurretAngle(){
-
+        turretRight.setPower(output);
+        turretLeft.setPower(output);
     }
 
+    public void updateCurrentAngle(){
+        currentAngle = ((((turretEncoder.getCurrentPosition() / (4000 * encoderRotationsPerTurretRotation)) * 360) % 360) + 360) % 360;
+    }
 
+    public double getCurrentAngle(){
+        return currentAngle;
+    }
     public void resetRotation(){
+        currentAngle = 0;
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 
