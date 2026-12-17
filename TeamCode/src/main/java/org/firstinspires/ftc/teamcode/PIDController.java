@@ -2,17 +2,17 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-public class TurretPIDController {
+public class PIDController {
 
-    private final double P;
-    private final double I;
-    private final double D;
+    protected final double P;
+    protected final double I;
+    protected final double D;
 
-    private double integralSum = 0;
-    private double lastError = 0;
+    protected double integralSum = 0;
+    protected double lastError = 0;
 
     ElapsedTime timer;
-    public TurretPIDController(double P, double I, double D){
+    public PIDController(double P, double I, double D){
         this.timer = new ElapsedTime();
 
         this.P = P;
@@ -23,8 +23,6 @@ public class TurretPIDController {
     public double updateLoop(double targetAngle, double currentAngle){
 
         double bearing = targetAngle - currentAngle;
-
-        bearing = ((bearing + 180) % 360 + 360) % 360 - 180;
 
         integralSum += bearing * timer.seconds();
 

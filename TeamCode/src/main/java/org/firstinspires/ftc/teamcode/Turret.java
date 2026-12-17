@@ -19,6 +19,38 @@ public class Turret {
     private OpMode opMode;
     private Gamepad currentGamepad = new Gamepad();
     private Gamepad previousGamepad = new Gamepad();
+
+    class TurretPIDController extends PIDController{
+
+        public TurretPIDController(double P, double I, double D){
+            super(P, I, D);
+        }
+
+        @Override
+        public double updateLoop(double targetAngle, double currentAngle){
+
+            double bearing = targetAngle - currentAngle;
+
+            if(bearing < -180){
+                bearing += 360;
+            }
+            else if (bearing > 180){
+                bearing -= 360;
+            }
+
+            integralSum += bearing * timer.seconds();
+
+            double derivative = (bearing-lastError)/timer.seconds();
+
+            double output = (bearing * P) + (integralSum * I) + (derivative * D);
+
+            lastError = bearing;
+            timer.reset();
+
+            return output;
+        }
+    }
+
     public Turret(OpMode linearopmode)
     {
         //spinning servos clockwise will turn the turret counterclockwise so they are reversed
