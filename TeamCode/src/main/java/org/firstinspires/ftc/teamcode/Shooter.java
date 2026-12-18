@@ -2,20 +2,25 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
+import android.hardware.Sensor;
+
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.TouchSensor;
 import com.qualcomm.robotcore.util.Range;
 
 @Configurable
 public class Shooter {
     private OpMode opMode;
+
     private DcMotor shooterLeft;
     private DcMotor shooterRight;
 
@@ -86,6 +91,7 @@ public class Shooter {
         //reset encoders on initialization
         shooterRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shooterLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
 
         ((DcMotorEx) shooterLeft).setVelocityPIDFCoefficients(P, I, D, F);
         ((DcMotorEx) shooterRight).setVelocityPIDFCoefficients(P, I, D, F);

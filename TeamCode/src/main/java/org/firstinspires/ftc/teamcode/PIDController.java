@@ -11,6 +11,9 @@ public class PIDController {
     protected double integralSum = 0;
     protected double lastError = 0;
 
+    protected double kV;
+    protected double kS;
+
     ElapsedTime timer;
     public PIDController(double P, double I, double D){
         this.timer = new ElapsedTime();
@@ -20,17 +23,17 @@ public class PIDController {
         this.D = D;
     }
 
-    public double updateLoop(double targetAngle, double currentAngle){
+    public double updateLoop(double target, double current){
 
-        double bearing = targetAngle - currentAngle;
+        double error = target - current;
 
-        integralSum += bearing * timer.seconds();
+        integralSum += error * timer.seconds();
 
-        double derivative = (bearing-lastError)/timer.seconds();
+        double derivative = (error-lastError)/timer.seconds();
 
-        double output = (bearing * P) + (integralSum * I) + (derivative * D);
+        double output = (error * P) + (integralSum * I) + (derivative * D);
 
-        lastError = bearing;
+        lastError = error;
         timer.reset();
 
         return output;

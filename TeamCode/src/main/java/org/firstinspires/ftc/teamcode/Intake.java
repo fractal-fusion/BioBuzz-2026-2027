@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Configurable
@@ -27,6 +28,8 @@ public class Intake {
     public static double RAMP_UP_POSITION = 0.37;
     public static double RAMP_MIDDLE_POSITION = 0.2;
     public static double RAMP_DOWN_POSITION = 0.09;
+    //public NormalizedColorSensor colors;
+    double hue;
 
     //gamepad variables for toggling ramp mode
     private Gamepad currentGamepad = new Gamepad();
@@ -47,6 +50,7 @@ public class Intake {
 
         ramp = opMode.hardwareMap.get(Servo.class, "intakeramp");
         ramp.setPosition(RAMP_UP_POSITION);
+        //colors = opmode.hardwareMap.get()
 
         pollenIntake.setDirection(DcMotorSimple.Direction.REVERSE);
         pollenTransfer.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -152,4 +156,5 @@ public class Intake {
 //       nectarTransferFront.setPower(0);
 //       nectarTransferTop.setPower(0);
 //    }
+
 }

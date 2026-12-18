@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.TouchSensor;
 
 public class Turret {
     //two continuous servos for rotation
@@ -14,8 +16,8 @@ public class Turret {
     private TurretPIDController turretPID = new TurretPIDController(10, 0, 0);
     public double currentAngle = 0;
     private double encoderRotationsPerTurretRotation = 5;
-
-
+    //private TouchSensor magnetSensor;
+    //private ColorSensor colorSensor;
     private OpMode opMode;
     private Gamepad currentGamepad = new Gamepad();
     private Gamepad previousGamepad = new Gamepad();
@@ -27,9 +29,9 @@ public class Turret {
         }
 
         @Override
-        public double updateLoop(double targetAngle, double currentAngle){
+        public double updateLoop(double target, double current){
 
-            double bearing = targetAngle - currentAngle;
+            double bearing = target - current;
 
             if(bearing < -180){
                 bearing += 360;
@@ -64,6 +66,10 @@ public class Turret {
         turretRight.setDirection(CRServo.Direction.REVERSE);
 
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        //create sensors
+        //magnetSensor = opMode.hardwareMap.get(TouchSensor.class, "magnetsensor");
+        //colorSensor = opMode.hardwareMap.get(ColorSensor.class, "colorsensor");
     }
 
     public void spinToTargetAngle(double targetAngle){
@@ -89,5 +95,20 @@ public class Turret {
         turretRight.setPower(gmpd.right_stick_x/2);
         turretLeft.setPower(gmpd.right_stick_x/2);
     }
+    /*public void zero()
+    {
+        turretLeft.setPower(0.5);
+        turretRight.setPower(0.5);
+        while(true)
+        {
+            if (magnetSensor.isPressed())
+            {
+                break;
+            }
+        }
+        turretRight.setPower(0);
+        turretLeft.setPower(0);
+        resetRotation();
+    }*/
 
 }
