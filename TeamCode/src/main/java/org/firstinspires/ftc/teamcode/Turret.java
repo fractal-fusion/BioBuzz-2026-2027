@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.TouchSensor;
 
@@ -13,7 +14,7 @@ public class Turret {
     public CRServo turretRight;
     public DcMotorEx turretEncoder;
 
-    private TurretPIDController turretPID = new TurretPIDController(0.01, 0, 0);
+    private TurretPIDController turretPID = new TurretPIDController(0.011, 0, 0);
     public double currentAngle = 0;
     private double encoderRotationsPerTurretRotation = 5;
     //private TouchSensor magnetSensor;
@@ -24,8 +25,8 @@ public class Turret {
 
     class TurretPIDController extends PIDController{
 
-        public double secondaryP = 0.013;
-        public double secondaryPThreshold = 4;
+        public double secondaryP = 0.025;
+        public double secondaryPThreshold = 8;
 
 
         public TurretPIDController(double P, double I, double D){
@@ -51,7 +52,7 @@ public class Turret {
 //            double output = (bearing * P) + (integralSum * I) + (derivative * D);
             double output;
 
-            if (bearing > secondaryPThreshold){
+            if (Math.abs(bearing) > secondaryPThreshold){
                 output = bearing * P;
             }
             else{
@@ -77,6 +78,7 @@ public class Turret {
         turretLeft.setDirection(CRServo.Direction.REVERSE);
         turretRight.setDirection(CRServo.Direction.REVERSE);
 
+        turretEncoder.setDirection(DcMotorSimple.Direction.REVERSE);
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         //create sensors
@@ -88,8 +90,8 @@ public class Turret {
         double output = turretPID.updateLoop(targetAngle, currentAngle);
 
 
-        turretRight.setPower(-output);
-        turretLeft.setPower(-output);
+        turretRight.setPower(output);
+        turretLeft.setPower(output);
     }
 
     public void updateCurrentAngle(){
