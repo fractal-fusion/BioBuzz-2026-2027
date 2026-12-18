@@ -13,7 +13,7 @@ public class Turret {
     public CRServo turretRight;
     public DcMotorEx turretEncoder;
 
-    private TurretPIDController turretPID = new TurretPIDController(10, 0, 0);
+    private TurretPIDController turretPID = new TurretPIDController(0.01, 0, 0);
     public double currentAngle = 0;
     private double encoderRotationsPerTurretRotation = 5;
     //private TouchSensor magnetSensor;
@@ -23,6 +23,10 @@ public class Turret {
     private Gamepad previousGamepad = new Gamepad();
 
     class TurretPIDController extends PIDController{
+
+        public double secondaryP = 0.013;
+        public double secondaryPThreshold = 4;
+
 
         public TurretPIDController(double P, double I, double D){
             super(P, I, D);
@@ -40,11 +44,19 @@ public class Turret {
                 bearing -= 360;
             }
 
-            integralSum += bearing * timer.seconds();
+//            integralSum += bearing * timer.seconds();
+//
+//            double derivative = (bearing-lastError)/timer.seconds();
 
-            double derivative = (bearing-lastError)/timer.seconds();
+//            double output = (bearing * P) + (integralSum * I) + (derivative * D);
+            double output;
 
-            double output = (bearing * P) + (integralSum * I) + (derivative * D);
+            if (bearing > secondaryPThreshold){
+                output = bearing * P;
+            }
+            else{
+                output = bearing * secondaryP;
+            }
 
             lastError = bearing;
             timer.reset();
@@ -60,7 +72,7 @@ public class Turret {
 
         turretLeft = opMode.hardwareMap.get(CRServo.class, "leftturret");
         turretRight = opMode.hardwareMap.get(CRServo.class, "rightturret");
-        turretEncoder = opMode.hardwareMap.get(DcMotorEx.class, "shooterright"); //shares an encoder port with this motor
+        turretEncoder = opMode.hardwareMap.get(DcMotorEx.class, "transfer"); //shares an encoder port with this motor
 
         turretLeft.setDirection(CRServo.Direction.REVERSE);
         turretRight.setDirection(CRServo.Direction.REVERSE);
@@ -75,8 +87,9 @@ public class Turret {
     public void spinToTargetAngle(double targetAngle){
         double output = turretPID.updateLoop(targetAngle, currentAngle);
 
-        turretRight.setPower(output);
-        turretLeft.setPower(output);
+
+        turretRight.setPower(-output);
+        turretLeft.setPower(-output);
     }
 
     public void updateCurrentAngle(){

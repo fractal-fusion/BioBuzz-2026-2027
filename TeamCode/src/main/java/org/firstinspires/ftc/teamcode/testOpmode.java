@@ -46,17 +46,17 @@ public class testOpmode extends LinearOpMode {
         //Shooter shooter = new Shooter(this);
         //Drivetrain drivetrain = new Drivetrain( this);
         //Intake intake = new Intake(this);
-        //Turret turret = new Turret(this);
+        Turret turret = new Turret(this);
 
 //        testServo1 = hardwareMap.get(CRServo.class, testServo1Name);
 //        testServo2 = hardwareMap.get(CRServo.class, testServo2Nam
 //        e);
-//
-        testMotor1 = hardwareMap.get(DcMotor.class, testMotor1Name);
-        testMotor2 = hardwareMap.get(DcMotor.class, testMotor2Name);
-        testMotor3 = hardwareMap.get(DcMotor.class, testMotor3Name);
-        testMotor4 = hardwareMap.get(DcMotor.class, testMotor4Name);
-        testMotor4.setDirection(DcMotorSimple.Direction.REVERSE);
+////
+//        testMotor1 = hardwareMap.get(DcMotor.class, testMotor1Name);
+//        testMotor2 = hardwareMap.get(DcMotor.class, testMotor2Name);
+//        testMotor3 = hardwareMap.get(DcMotor.class, testMotor3Name);
+//        testMotor4 = hardwareMap.get(DcMotor.class, testMotor4Name);
+//        testMotor4.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         //testServo = hardwareMap.get(Servo.class, testServoName);
@@ -68,9 +68,13 @@ public class testOpmode extends LinearOpMode {
         if (isStopRequested()) return;
 
         while (opModeIsActive()){
+            turret.updateCurrentAngle();
+            turret.spinToTargetAngle(180);
+//            turret.testTurn(gamepad1);
 
-
-
+            telemetry.addData("current angle", turret.getCurrentAngle());
+            telemetry.addData("bearing degrees",  180-turret.getCurrentAngle());
+            telemetry.update();
 //            drivetrain.drive(gamepad1);
 
            /* if (gamepad1.a){
@@ -111,55 +115,55 @@ public class testOpmode extends LinearOpMode {
                 pressed = false;
             }
 */
-            if (gamepad1.a)
-            {
-                testMotor1.setPower(1);
-            }
-            else
-            {
-                testMotor1.setPower(0);
-            }
-            if (gamepad1.b)
-            {
-                testMotor2.setPower(1);
-            }
-            else
-            {
-                testMotor2.setPower(0);
-            }
-            if (gamepad1.x)
-            {
-                testMotor3.setPower(1);
-                testMotor4.setPower(1);
-            }
-            else
-            {
-                testMotor3.setPower(0);
-                testMotor4.setPower(0);
-            }
-            if (gamepad1.dpad_left)
-            {
-                testMotor1.setPower(1);
-            }
-            else if (gamepad1.dpad_down)
-            {
-                testMotor2.setPower(1);
-            }
-            else if (gamepad1.dpad_right)
-            {
-                testMotor3.setPower(1);
-            }
-            else if (gamepad1.dpad_up)
-            {
-                testMotor4.setPower(1);
-            }
-            else
-            {
-                testMotor1.setPower(0);
-                testMotor2.setPower(0);
-                testMotor3.setPower(0);
-                testMotor4.setPower(0);
-            }
+//            if (gamepad1.a)
+//            {
+//                testMotor1.setPower(1);
+//            }
+//            else
+//            {
+//                testMotor1.setPower(0);
+//            }
+//            if (gamepad1.b)
+//            {
+//                testMotor2.setPower(1);
+//            }
+//            else
+//            {
+//                testMotor2.setPower(0);
+//            }
+//            if (gamepad1.x)
+//            {
+//                testMotor3.setPower(1);
+//                testMotor4.setPower(1);
+//            }
+//            else
+//            {
+//                testMotor3.setPower(0);
+//                testMotor4.setPower(0);
+//            }
+//            if (gamepad1.dpad_left)
+//            {
+//                testMotor1.setPower(1);
+//            }
+//            else if (gamepad1.dpad_down)
+//            {
+//                testMotor2.setPower(1);
+//            }
+//            else if (gamepad1.dpad_right)
+//            {
+//                testMotor3.setPower(1);
+//            }
+//            else if (gamepad1.dpad_up)
+//            {
+//                testMotor4.setPower(1);
+//            }
+//            else
+//            {
+//                testMotor1.setPower(0);
+//                testMotor2.setPower(0);
+//                testMotor3.setPower(0);
+//                testMotor4.setPower(0);
+//            }
 
             //turns turret with gmpd 2 right stick
 //            turret.testTurn(gamepad2);
