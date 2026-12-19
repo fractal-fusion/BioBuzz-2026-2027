@@ -25,9 +25,9 @@ public class Intake {
     private Servo rampRight;
 
     //constant variables for ramp
-    public static double RAMP_UP_POSITION = 0.37;
+    public static double RAMP_UP_POSITION = 0.54;
     public static double RAMP_MIDDLE_POSITION = 0.2;
-    public static double RAMP_DOWN_POSITION = 0.09;
+    public static double RAMP_DOWN_POSITION = 0;
     //public NormalizedColorSensor colors;
     double hue;
 
@@ -51,7 +51,7 @@ public class Intake {
         rampLeft = opMode.hardwareMap.get(Servo.class, "flowerrampleft");
         rampRight = opMode.hardwareMap.get(Servo.class, "flowerrampright");
 
-        rampRight.setDirection(Servo.Direction.REVERSE);
+//        rampRight.setDirection(Servo.Direction.REVERSE);
 
         setRampPosition(RAMP_UP_POSITION);
         //colors = opmode.hardwareMap.get()

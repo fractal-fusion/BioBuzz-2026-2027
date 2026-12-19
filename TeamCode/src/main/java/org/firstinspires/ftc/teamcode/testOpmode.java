@@ -1,13 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.bylazar.configurables.annotations.Configurable;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Configurable
@@ -15,14 +12,14 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class testOpmode extends LinearOpMode {
 
     public static String testServo1Name = "testservo1";
-    public static String testServo2Name = "testservo2";
+    public static String testServo2Name = "flowerrampleft";
+    public static String testMotor0Name = "testmotor0";
     public static String testMotor1Name = "testmotor1";
     public static String testMotor2Name = "testmotor2";
     public static String testMotor3Name = "testmotor3";
-    public static String testMotor4Name = "testmotor4";
 
 
-    public static String testServoName = "gate";
+    public static String testServoName = "flowerrampright";
 
     public double testPosition = 0;
     public double increment = 0.01;
@@ -30,12 +27,13 @@ public class testOpmode extends LinearOpMode {
 
 
 
-    Servo testServo1;
-    //CRServo testServo2;
+    CRServo testServo1;
+    Servo testServo2;
+    DcMotor testMotor0;
     DcMotor testMotor1;
     DcMotor testMotor2;
-    DcMotor testMotor3;
-    DcMotor testMotor4;
+    DcMotor testMotor3
+            ;
     Servo testServo;
 
     @Override
@@ -44,29 +42,36 @@ public class testOpmode extends LinearOpMode {
         //Intake intake = new Intake(this);
 
         //Shooter shooter = new Shooter(this);
-        //Drivetrain drivetrain = new Drivetrain( this);
+        Drivetrain drivetrain = new Drivetrain( this);
         //Intake intake = new Intake(this);
 //        Turret turret = new Turret(this);
 
-        testServo1 = hardwareMap.get(Servo.class, testServo1Name);
+//        testServo1 = hardwareMap.get(CRServo.class, testServo1Name);
 //        testServo2 = hardwareMap.get(CRServo.class, testServo2Name);
 ////
+//        testMotor0 = hardwareMap.get(DcMotor.class, testMotor0Name);
 //        testMotor1 = hardwareMap.get(DcMotor.class, testMotor1Name);
 //        testMotor2 = hardwareMap.get(DcMotor.class, testMotor2Name);
 //        testMotor3 = hardwareMap.get(DcMotor.class, testMotor3Name);
-//        testMotor4 = hardwareMap.get(DcMotor.class, testMotor4Name);
 //        testMotor4.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
-        //testServo = hardwareMap.get(Servo.class, testServoName);
+//        testServo = hardwareMap.get(Servo.class, testServoName);
+//        testServo2 = hardwareMap.get(Servo.class, testServo2Name);
 
-        //testServo.setDirection(Servo.Direction.REVERSE);
+//        testServo.setDirection(Servo.Direction.REVERSE);
 
 
         waitForStart();
         if (isStopRequested()) return;
 
         while (opModeIsActive()){
+            drivetrain.drive(gamepad1);
+            drivetrain.updateIMU();
+            if(gamepad1.x){
+                drivetrain.resetIMU();
+            }
+
 //            turret.updateCurrentAngle();
 //            turret.spinToTargetAngle(180);
 //            turret.testTurn(gamepad1);
@@ -128,28 +133,34 @@ public class testOpmode extends LinearOpMode {
 //                testMotor3.setPower(0);
 //                testMotor4.setPower(0);
 //            }
+
+            //testmotor if else chain
 //            if (gamepad1.dpad_left)
 //            {
-//                testMotor1.setPower(1);
+//                //0 is frontleft
+//                testMotor0.setPower(1);
 //            }
 //            else if (gamepad1.dpad_down)
 //            {
-//                testMotor2.setPower(1);
+//                //1 is frontright REVERSE
+//                testMotor1.setPower(1);
 //            }
 //            else if (gamepad1.dpad_right)
 //            {
-//                testMotor3.setPower(1);
+//                //2 is backleft
+//                testMotor2.setPower(1);
 //            }
 //            else if (gamepad1.dpad_up)
 //            {
-//                testMotor4.setPower(1);
+//                //3 is backright REVERSE
+//                testMotor3.setPower(1);
 //            }
 //            else
 //            {
+//                testMotor0.setPower(0);
 //                testMotor1.setPower(0);
 //                testMotor2.setPower(0);
 //                testMotor3.setPower(0);
-//                testMotor4.setPower(0);
 //            }
 
             //turns turret with gmpd 2 right stick
@@ -184,12 +195,13 @@ public class testOpmode extends LinearOpMode {
 
             testPosition = Math.max(0, Math.min(testPosition, 1));
 
-            testServo.setPosition(testPosition);
+//            testServo.setPosition(testPosition);
+//            testServo2.setPosition(testPosition);
 
-            //telemetry.addData("servopos:", testPosition);
+            telemetry.addData("servopos:", testPosition);
             //telemetry.addData("shooter regression velocity:", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose())) + Shooter.REGRESSION_RPM_OFFSET);
             //telemetry.addData("shooter regression hood:", shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose()) + Shooter.HOOD_OFFSET));
-            //telemetry.update();
+            telemetry.update();
 
         }
     }

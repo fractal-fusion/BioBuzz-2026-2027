@@ -47,8 +47,8 @@ public class Shooter {
     public static double F = 14;
 
     //gate variables
-    public static double GATE_OPEN_POSITION = 0.01;
-    public static double GATE_CLOSED_POSITION = 0.13;
+    public static double GATE_OPEN_POSITION = 0.17;
+    public static double GATE_CLOSED_POSITION = 0;
 
     //hood variables
     public static double HOOD_OFFSET = 0.00; //offset so the hood is in the right place

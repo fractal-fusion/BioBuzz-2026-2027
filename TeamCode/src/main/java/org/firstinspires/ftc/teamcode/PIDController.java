@@ -15,12 +15,15 @@ public class PIDController {
     protected double kS;
 
     ElapsedTime timer;
-    public PIDController(double P, double I, double D){
+    public PIDController(double P, double I, double D, double kV, double kS){
         this.timer = new ElapsedTime();
 
         this.P = P;
         this.I = I;
         this.D = D;
+
+        this.kV = kV;
+        this.kS = kS;
     }
 
     public double updateLoop(double target, double current){
@@ -31,7 +34,7 @@ public class PIDController {
 
         double derivative = (error-lastError)/timer.seconds();
 
-        double output = (error * P) + (integralSum * I) + (derivative * D);
+        double output = (error * P) + (integralSum * I) + (derivative * D) + (target * kV) + kS;
 
         lastError = error;
         timer.reset();
