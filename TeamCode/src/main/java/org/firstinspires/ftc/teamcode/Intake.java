@@ -10,7 +10,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Configurable
@@ -22,7 +21,8 @@ public class Intake {
 //    private DcMotor nectarTransferTop;
     private DcMotor pollenIntake;
     private DcMotor pollenTransfer;
-    private Servo ramp;
+    private Servo rampLeft;
+    private Servo rampRight;
 
     //constant variables for ramp
     public static double RAMP_UP_POSITION = 0.37;
@@ -48,8 +48,12 @@ public class Intake {
         pollenIntake = opMode.hardwareMap.get(DcMotor.class, "pollenintake");
         pollenTransfer = opMode.hardwareMap.get(DcMotor.class, "pollentransfer");
 
-        ramp = opMode.hardwareMap.get(Servo.class, "intakeramp");
-        ramp.setPosition(RAMP_UP_POSITION);
+        rampLeft = opMode.hardwareMap.get(Servo.class, "flowerrampleft");
+        rampRight = opMode.hardwareMap.get(Servo.class, "flowerrampright");
+
+        rampRight.setDirection(Servo.Direction.REVERSE);
+
+        setRampPosition(RAMP_UP_POSITION);
         //colors = opmode.hardwareMap.get()
 
         pollenIntake.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -84,16 +88,21 @@ public class Intake {
         currentGamepad.copy(gamepad);
     }
 
+    public void setRampPosition(double position){
+        rampLeft.setPosition(position);
+        rampRight.setPosition(position);
+    }
+
     public void toggleRampMode(Gamepad gamepad){
         if (currentGamepad.dpad_down && !previousGamepad.dpad_down){ //change this to change toggle button
             rampMode = !rampMode;
         }
 
         if (rampMode){
-            ramp.setPosition(RAMP_DOWN_POSITION);
+            setRampPosition(RAMP_DOWN_POSITION);
         }
         else{
-            ramp.setPosition(RAMP_UP_POSITION);
+            setRampPosition(RAMP_UP_POSITION);
         }
     }
     public boolean isRampModeOn(){
@@ -103,15 +112,15 @@ public class Intake {
     //AUTO COMMANDS
 
     public Command putDownRamp(){
-        return instant(() -> ramp.setPosition(RAMP_DOWN_POSITION));
+        return instant(() -> setRampPosition(RAMP_DOWN_POSITION));
     }
 
     public Command putDownRampHalfway(){
-        return instant(() -> ramp.setPosition(RAMP_MIDDLE_POSITION));
+        return instant(() -> setRampPosition(RAMP_MIDDLE_POSITION));
     }
 
     public Command putUpRamp(){
-        return instant(() -> ramp.setPosition(RAMP_UP_POSITION));
+        return instant(() -> setRampPosition(RAMP_UP_POSITION));
     }
 
     public Command turnOnIntake(){

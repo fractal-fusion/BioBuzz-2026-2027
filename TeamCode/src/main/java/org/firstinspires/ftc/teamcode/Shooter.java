@@ -75,12 +75,14 @@ public class Shooter {
         shooterRight = opMode.hardwareMap.get(DcMotor.class, "shooterright");
 
         gate = opMode.hardwareMap.get(Servo.class, "gate");
-        hood = opMode.hardwareMap.get(Servo.class, "hood");
+
+        //no more adjustable hood
+//        hood = opMode.hardwareMap.get(Servo.class, "hood");
 
         //reverse hood so increase in position increases hood
-        hood.setDirection(Servo.Direction.REVERSE);
+//        hood.setDirection(Servo.Direction.REVERSE);
         //reset hood down to 0
-        setHoodPosition(0);
+//        setHoodPosition(0);
 
         //open gate
         gate.setPosition(GATE_OPEN_POSITION);

@@ -22,7 +22,7 @@ public class testOpmode extends LinearOpMode {
     public static String testMotor4Name = "testmotor4";
 
 
-    public static String testServoName = "hood";
+    public static String testServoName = "gate";
 
     public double testPosition = 0;
     public double increment = 0.01;
@@ -30,7 +30,7 @@ public class testOpmode extends LinearOpMode {
 
 
 
-    //CRServo testServo1;
+    Servo testServo1;
     //CRServo testServo2;
     DcMotor testMotor1;
     DcMotor testMotor2;
@@ -46,11 +46,10 @@ public class testOpmode extends LinearOpMode {
         //Shooter shooter = new Shooter(this);
         //Drivetrain drivetrain = new Drivetrain( this);
         //Intake intake = new Intake(this);
-        Turret turret = new Turret(this);
+//        Turret turret = new Turret(this);
 
-//        testServo1 = hardwareMap.get(CRServo.class, testServo1Name);
-//        testServo2 = hardwareMap.get(CRServo.class, testServo2Nam
-//        e);
+        testServo1 = hardwareMap.get(Servo.class, testServo1Name);
+//        testServo2 = hardwareMap.get(CRServo.class, testServo2Name);
 ////
 //        testMotor1 = hardwareMap.get(DcMotor.class, testMotor1Name);
 //        testMotor2 = hardwareMap.get(DcMotor.class, testMotor2Name);
@@ -68,25 +67,25 @@ public class testOpmode extends LinearOpMode {
         if (isStopRequested()) return;
 
         while (opModeIsActive()){
-            turret.updateCurrentAngle();
-            turret.spinToTargetAngle(180);
+//            turret.updateCurrentAngle();
+//            turret.spinToTargetAngle(180);
 //            turret.testTurn(gamepad1);
 
-            telemetry.addData("current angle", turret.getCurrentAngle());
-            telemetry.addData("bearing degrees",  180-turret.getCurrentAngle());
-            telemetry.update();
+//            telemetry.addData("current angle", turret.getCurrentAngle());
+//            telemetry.addData("bearing degrees",  180-turret.getCurrentAngle());
+//            telemetry.update();
 //            drivetrain.drive(gamepad1);
 
-           /* if (gamepad1.a){
-                intake.intakePollen();
-            }
-            else if (gamepad1.b) {
-                intake.outtakePollen();
-            }
-            else
-            {
-                intake.turnOffPollen();
-            }
+//            if (gamepad1.a){
+//                intake.intakePollen();
+//            }
+//            else if (gamepad1.b) {
+//                intake.outtakePollen();
+//            }
+//            else
+//            {
+//                intake.turnOffPollen();
+//            }
 //
 //            if (gamepad1.x)
 //            {
@@ -98,23 +97,11 @@ public class testOpmode extends LinearOpMode {
 //            }
 
             //gamepad1 dpad up to set the shooter position back to zero
-            if (gamepad1.dpad_up)
-            {
-                shooter.setHoodPosition(0);
-            }
+//            if (gamepad1.dpad_up)
+//            {
+//                shooter.setHoodPosition(0);
+//            }
 
-            if(gamepad1.right_bumper && !gamepad1.left_bumper && !pressed){
-                testPosition += increment;
-                pressed = true;
-            }
-            else if (gamepad1.left_bumper && !gamepad1.right_bumper && !pressed){
-                testPosition -= increment;
-                pressed = true;
-            }
-            else if (!gamepad1.right_bumper && !gamepad1.left_bumper && pressed){
-                pressed = false;
-            }
-*/
 //            if (gamepad1.a)
 //            {
 //                testMotor1.setPower(1);
@@ -167,25 +154,37 @@ public class testOpmode extends LinearOpMode {
 
             //turns turret with gmpd 2 right stick
 //            turret.testTurn(gamepad2);
+//
+//           if (gamepad1.dpad_up){
+//                turret.spinToTargetAngle(180);
+//            }
+//
+//            if (gamepad1.dpad_down)
+//            {
+//                //turret.zero();
+//            }
+//
+//            telemetry.addData("turretTurnRate:", gamepad2.right_stick_x);
+//            telemetry.addData("currentAngle:", turret.getCurrentAngle());
+//
+//            turret.updateCurrentAngle();
+//
 
-           /* if (gamepad1.dpad_up){
-                turret.spinToTargetAngle(180);
+            if(gamepad1.right_bumper && !gamepad1.left_bumper && !pressed){
+                testPosition += increment;
+                pressed = true;
+            }
+            else if (gamepad1.left_bumper && !gamepad1.right_bumper && !pressed){
+                testPosition -= increment;
+                pressed = true;
+            }
+            else if (!gamepad1.right_bumper && !gamepad1.left_bumper && pressed){
+                pressed = false;
             }
 
-            if (gamepad1.dpad_down)
-            {
-                //turret.zero();
-            }
+            testPosition = Math.max(0, Math.min(testPosition, 1));
 
-            telemetry.addData("turretTurnRate:", gamepad2.right_stick_x);
-            telemetry.addData("currentAngle:", turret.getCurrentAngle());
-
-            turret.updateCurrentAngle();
-            */
-
-            //testPosition = Math.max(0, Math.min(testPosition, 1));
-
-            //testServo.setPosition(testPosition);
+            testServo.setPosition(testPosition);
 
             //telemetry.addData("servopos:", testPosition);
             //telemetry.addData("shooter regression velocity:", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose())) + Shooter.REGRESSION_RPM_OFFSET);
