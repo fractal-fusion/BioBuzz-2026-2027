@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode;
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.JoinedTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
-import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -93,7 +92,7 @@ public class productionOpmode extends LinearOpMode {
                     intake.intakePollen();
                 }
                 else {
-                    intake.intakePollenSlow();
+                    intake.intakePollenShooting();
                 }
             }
             else if (gamepad2.b){

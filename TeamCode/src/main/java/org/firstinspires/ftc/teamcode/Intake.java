@@ -37,7 +37,9 @@ public class Intake {
     private boolean rampMode = false;
 
     public static final double INTAKE_SPEED = 1; // change this to speed up or slow down intakes
-    public static double SLOW_INTAKE_SPEED = 0.9; //lower shooting power so the PIDF can compensate
+    public static double SHOOTING_INTAKE_SPEED = 1; //lower shooting power so the PIDF can compensate
+    public static double SHOOTING_TRANSFER_SPEED = 0.8; //lower shooting power so the PIDF can compensate
+
     private OpMode opMode;
 
     public Intake(OpMode opmode)
@@ -45,8 +47,8 @@ public class Intake {
         opMode = opmode;
 //        nectarTransferFront = opMode.hardwareMap.get(DcMotor.class, "nectarFront");
 //        nectarTransferTop = opMode.hardwareMap.get(DcMotor.class, "nectarTop");
-        pollenIntake = opMode.hardwareMap.get(DcMotor.class, "pollenintake");
-        pollenTransfer = opMode.hardwareMap.get(DcMotor.class, "pollentransfer");
+        pollenIntake = opMode.hardwareMap.get(DcMotor.class, "intake");
+        pollenTransfer = opMode.hardwareMap.get(DcMotor.class, "transfer");
 
         rampLeft = opMode.hardwareMap.get(Servo.class, "flowerrampleft");
         rampRight = opMode.hardwareMap.get(Servo.class, "flowerrampright");
@@ -56,19 +58,20 @@ public class Intake {
         setRampPosition(RAMP_UP_POSITION);
         //colors = opmode.hardwareMap.get()
 
-        pollenIntake.setDirection(DcMotorSimple.Direction.REVERSE);
-        pollenTransfer.setDirection(DcMotorSimple.Direction.REVERSE);
+//        pollenIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+//        pollenTransfer.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void intakePollen()
     {
             pollenIntake.setPower(INTAKE_SPEED);
+            pollenTransfer.setPower(INTAKE_SPEED/2); //reduce transfer to reduce wear
 //            pollenTransfer.setPower(INTAKE_SPEED);
     }
 
-    public void intakePollenSlow(){
-        pollenIntake.setPower(SLOW_INTAKE_SPEED);
-        pollenTransfer.setPower(SLOW_INTAKE_SPEED);
+    public void intakePollenShooting(){
+        pollenIntake.setPower(SHOOTING_INTAKE_SPEED);
+        pollenTransfer.setPower(SHOOTING_TRANSFER_SPEED); //speed up transfer when shooting
     }
 
     public void outtakePollen()
@@ -132,8 +135,8 @@ public class Intake {
 
     public Command turnOnIntakeSlow(){
         return parallel(
-                instant(() -> pollenIntake.setPower(SLOW_INTAKE_SPEED)),
-                instant(() -> pollenTransfer.setPower(SLOW_INTAKE_SPEED))
+                instant(() -> pollenIntake.setPower(SHOOTING_INTAKE_SPEED)),
+                instant(() -> pollenTransfer.setPower(SHOOTING_INTAKE_SPEED))
         );
     }
 

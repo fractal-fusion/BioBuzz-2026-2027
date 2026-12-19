@@ -15,6 +15,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.TouchSensor;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.Range;
 
 @Configurable
@@ -23,6 +24,8 @@ public class Shooter {
 
     private DcMotor shooterLeft;
     private DcMotor shooterRight;
+    private VoltageSensor voltageSensor;
+    LowPassFilter voltageLowPassFilter = new LowPassFilter(0.5);
 
     public static double staticRPM = 1935;
     private Servo gate;
@@ -34,17 +37,18 @@ public class Shooter {
 
     public static double RPM_TO_TICKS_PER_SECOND = 28.0 / 60.0; //divide rpm by 60 to get rotations per second, then multiply by 28 since that's the ticks per revolution
     public static double TICKS_PER_SECOND_TO_RPM = 60.0 / 28.0; //inverse of above
-    public static double SHOOTER_GEAR_REDUCTION = 50.0 / 27.0;
+    public static double SHOOTER_GEAR_REDUCTION = 2.0;
 
     public double currentTargetRPMTicksPerSecond = REGRESSION_RESTING_RPM * RPM_TO_TICKS_PER_SECOND * SHOOTER_GEAR_REDUCTION;
     public static double TARGET_RPM_TOLERANCE = 10;
     public static double LOWER_THRESHOLD_RPM_OFFSET = 80;
 
     //.setVelocity PIDF values
-    public static double P = 85;
+    public static double P = 25;
     public static double I = 0;
     public static double D = 0;
-    public static double F = 14;
+    public static double F = 12;
+    public PIDController shooterPID = new PIDController(0.03, 0.01 ,0, 0,0);
 
     //gate variables
     public static double GATE_OPEN_POSITION = 0.17;
@@ -76,6 +80,8 @@ public class Shooter {
 
         gate = opMode.hardwareMap.get(Servo.class, "gate");
 
+        voltageSensor = opMode.hardwareMap.voltageSensor.iterator().next();
+
         //no more adjustable hood
 //        hood = opMode.hardwareMap.get(Servo.class, "hood");
 
@@ -83,6 +89,9 @@ public class Shooter {
 //        hood.setDirection(Servo.Direction.REVERSE);
         //reset hood down to 0
 //        setHoodPosition(0);
+
+        //reverse gate so open is positive direction
+        gate.setDirection(Servo.Direction.REVERSE);
 
         //open gate
         gate.setPosition(GATE_OPEN_POSITION);
@@ -94,11 +103,18 @@ public class Shooter {
         shooterRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shooterLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
+//        shooterRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//        shooterLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
 
         ((DcMotorEx) shooterLeft).setVelocityPIDFCoefficients(P, I, D, F);
         ((DcMotorEx) shooterRight).setVelocityPIDFCoefficients(P, I, D, F);
     }
     public void updateShooterVelocity(){
+//        double outputVoltage = shooterPID.updateLoop(currentTargetRPMTicksPerSecond, ((DcMotorEx) shooterLeft).getVelocity());
+//
+//        setVoltage(outputVoltage);
+
         ((DcMotorEx) shooterRight).setVelocity(currentTargetRPMTicksPerSecond);
         ((DcMotorEx) shooterLeft).setVelocity(currentTargetRPMTicksPerSecond);
     }
@@ -137,6 +153,16 @@ public class Shooter {
         } else if (atLowerThresholdVelocity()) {
             passedRPMThreshold = false;
         }
+    }
+
+    public double getVoltage(){
+        return voltageLowPassFilter.filter(voltageSensor.getVoltage());
+//        return voltageSensor.getVoltage();
+    }
+
+    public void setVoltage(double targetVoltage){
+        shooterRight.setPower(targetVoltage/getVoltage());
+        shooterLeft.setPower(targetVoltage/getVoltage());
     }
 
     public void turnOnShooterPower()
@@ -187,11 +213,11 @@ public class Shooter {
     }
 
     public double shooterLeftGetVelocity() {
-        return (((DcMotorEx) shooterLeft).getVelocity() * Shooter.TICKS_PER_SECOND_TO_RPM);
+        return (((DcMotorEx) shooterLeft).getVelocity());
     }
 
     public double shooterRightGetVelocity() {
-        return (((DcMotorEx) shooterRight).getVelocity() * Shooter.TICKS_PER_SECOND_TO_RPM);
+        return (((DcMotorEx) shooterRight).getVelocity());
     }
 
     //                         |
@@ -202,6 +228,20 @@ public class Shooter {
     {
         if (currentGamepad.x && !previousGamepad.x){
             isOn = !isOn;
+        }
+    }
+
+    private static class LowPassFilter {
+        private double filterGain;
+        private double smoothedValue = 0;
+
+        public LowPassFilter(double gain){
+            this.filterGain = gain;
+        }
+
+        public double filter(double newValue){
+            smoothedValue = (filterGain * newValue) + ((1 - filterGain) * smoothedValue);
+            return smoothedValue;
         }
     }
 
