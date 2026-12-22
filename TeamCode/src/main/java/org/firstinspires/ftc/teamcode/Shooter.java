@@ -48,7 +48,9 @@ public class Shooter {
     public static double I = 0;
     public static double D = 0;
     public static double F = 12;
-    public PIDController shooterPID = new PIDController(0.03, 0.01 ,0, 0,0);
+
+    //TODO: TUNE THE KV AND KS VALUES BELOW
+    public PIDController shooterPID = new PIDController(0, 0 ,0, 0,0);
 
     //gate variables
     public static double GATE_OPEN_POSITION = 0.17;
@@ -103,20 +105,20 @@ public class Shooter {
         shooterRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shooterLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
-//        shooterRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-//        shooterLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooterRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooterLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
 
-        ((DcMotorEx) shooterLeft).setVelocityPIDFCoefficients(P, I, D, F);
-        ((DcMotorEx) shooterRight).setVelocityPIDFCoefficients(P, I, D, F);
+//        ((DcMotorEx) shooterLeft).setVelocityPIDFCoefficients(P, I, D, F);
+//        ((DcMotorEx) shooterRight).setVelocityPIDFCoefficients(P, I, D, F);
     }
     public void updateShooterVelocity(){
-//        double outputVoltage = shooterPID.updateLoop(currentTargetRPMTicksPerSecond, ((DcMotorEx) shooterLeft).getVelocity());
-//
-//        setVoltage(outputVoltage);
+        double outputVoltage = shooterPID.updateLoop(currentTargetRPMTicksPerSecond, ((DcMotorEx) shooterLeft).getVelocity());
 
-        ((DcMotorEx) shooterRight).setVelocity(currentTargetRPMTicksPerSecond);
-        ((DcMotorEx) shooterLeft).setVelocity(currentTargetRPMTicksPerSecond);
+        setVoltage(outputVoltage);
+
+//        ((DcMotorEx) shooterRight).setVelocity(currentTargetRPMTicksPerSecond);
+//        ((DcMotorEx) shooterLeft).setVelocity(currentTargetRPMTicksPerSecond);
     }
     public void turnOff(){
         shooterRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
