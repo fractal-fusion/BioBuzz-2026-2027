@@ -12,8 +12,8 @@ public class TeleopPoseManager {
     public static PoseFactory poseFactory = PoseFactory.degrees();
 
     //relocalization pose constants
-    public static double BOT_WIDTH = 16.5;
-    public static double BOT_HEIGHT = 16.75;
+    public static double BOT_WIDTH = 15.5;
+    public static double BOT_HEIGHT = 15.8;
     public static double FIELD_WIDTH = 141.5;
     public static double FIELD_HEIGHT = 141.5;
 

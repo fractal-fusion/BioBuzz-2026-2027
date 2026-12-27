@@ -106,13 +106,15 @@ public class testOpmode extends LinearOpMode {
 //            joinedTelemetry.addData("target velocity", shooter.currentTargetRPMTicksPerSecond);
 //            joinedTelemetry.addData("current velocity", shooter.shooterLeftGetVelocity());
 
-            turret.updateCurrentAngle();
-            turret.spinToTargetAngle(180);
+
+            turret.setPower(-0.095);
+//            turret.updateCurrentAngle();
+//            turret.spinToTargetAngle(180);
 //            turret.testTurn(gamepad1);
 
-            joinedTelemetry.addData("current angle", turret.getCurrentAngle());
-            joinedTelemetry.addData("bearing degrees",  180-turret.getCurrentAngle());
-            joinedTelemetry.update();
+//            joinedTelemetry.addData("current angle", turret.getCurrentAngle());
+//            joinedTelemetry.addData("bearing degrees",  180-turret.getCurrentAngle());
+//            joinedTelemetry.update();
 //            drivetrain.drive(gamepad1);
 
 //            if (gamepad1.a){
@@ -214,20 +216,20 @@ public class testOpmode extends LinearOpMode {
 //
 //            turret.updateCurrentAngle();
 //
-
-            if(gamepad1.right_bumper && !gamepad1.left_bumper && !pressed){
-                testPosition += increment;
-                pressed = true;
-            }
-            else if (gamepad1.left_bumper && !gamepad1.right_bumper && !pressed){
-                testPosition -= increment;
-                pressed = true;
-            }
-            else if (!gamepad1.right_bumper && !gamepad1.left_bumper && pressed){
-                pressed = false;
-            }
-
-            testPosition = Math.max(0, Math.min(testPosition, 1));
+//
+//            if(gamepad1.right_bumper && !gamepad1.left_bumper && !pressed){
+//                testPosition += increment;
+//                pressed = true;
+//            }
+//            else if (gamepad1.left_bumper && !gamepad1.right_bumper && !pressed){
+//                testPosition -= increment;
+//                pressed = true;
+//            }
+//            else if (!gamepad1.right_bumper && !gamepad1.left_bumper && pressed){
+//                pressed = false;
+//            }
+//
+//            testPosition = Math.max(0, Math.min(testPosition, 1));
 
 //            testServo.setPosition(testPosition);
 //            testServo2.setPosition(testPosition);

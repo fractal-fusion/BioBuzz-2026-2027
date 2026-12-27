@@ -66,8 +66,8 @@ public class Shooter {
     public static double REGRESSION_RESTING_RPM = 1500; //lower rpm to keep the shooter running at
 
     //shooter position offset for autoalign
-    public static double POLLEN_X_OFFSET = 0;
-    public static double POLLEN_Y_OFFSET = 3.25;
+    public static double POLLEN_X_OFFSET = -3.8;
+    public static double POLLEN_Y_OFFSET = 0;
 
 
 

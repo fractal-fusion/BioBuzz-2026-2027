@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
@@ -14,7 +15,9 @@ public class Turret {
     public CRServo turretRight;
     public DcMotorEx turretEncoder;
 
-    private TurretPIDController turretPID = new TurretPIDController(0.0075, 0, 0);
+
+    //0.0075
+    private TurretPIDController turretPID = new TurretPIDController(0.004, 0, 0, 0.03);
     public double currentAngle = 0;
     private double encoderRotationsPerTurretRotation = 5;
     //private TouchSensor magnetSensor;
@@ -25,12 +28,12 @@ public class Turret {
 
     class TurretPIDController extends PIDController{
 
-        public double secondaryP = 0.013;
-        public double secondaryPThreshold = 8;
+        public double secondaryP = 0.004;
+        public double secondaryPThreshold = 10;
 
 
-        public TurretPIDController(double P, double I, double D){
-            super(P, I, D, 0 ,0);
+        public TurretPIDController(double P, double I, double D, double kS){
+            super(P, I, D, 0, kS);
         }
 
         @Override
@@ -38,10 +41,10 @@ public class Turret {
 
             double bearing = target - current;
 
-            if(bearing < -180){
+            while(bearing < -180){
                 bearing += 360;
             }
-            else if (bearing > 180){
+            while (bearing > 180){
                 bearing -= 360;
             }
 
@@ -62,7 +65,13 @@ public class Turret {
             lastError = bearing;
             timer.reset();
 
-            return output;
+            //for some reason there is higher static friction when turning counterclockwise
+            if (Math.signum(bearing) < 0){
+                return output - 0.095;
+            }
+            else{
+                return output + kS;
+            }
         }
     }
 
@@ -86,6 +95,11 @@ public class Turret {
         //colorSensor = opMode.hardwareMap.get(ColorSensor.class, "colorsensor");
     }
 
+
+    public void setPower(double power){
+        turretRight.setPower(power);
+        turretLeft.setPower(power);
+    }
     public void spinToTargetAngle(double targetAngle){
         double output = turretPID.updateLoop(targetAngle, currentAngle);
 
@@ -101,6 +115,16 @@ public class Turret {
     public double getCurrentAngle(){
         return currentAngle;
     }
+    public double getTargetAngle(Pose goalPose, Pose robotPose){
+        double vectorY = goalPose.y() - robotPose.y();
+        double vectorX = goalPose.x() - robotPose.x();
+
+        return Math.toDegrees(Math.atan2(vectorY, vectorX)) - Math.toDegrees(robotPose.heading());
+    }
+    public double normalizeAngle(double angle){
+        return ((angle + 180) % 360 + 360) % 360 - 180;
+    }
+
     public void resetRotation(){
         currentAngle = 0;
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
