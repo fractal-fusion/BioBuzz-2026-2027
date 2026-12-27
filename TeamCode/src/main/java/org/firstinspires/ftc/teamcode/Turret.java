@@ -14,7 +14,7 @@ public class Turret {
     public CRServo turretRight;
     public DcMotorEx turretEncoder;
 
-    private TurretPIDController turretPID = new TurretPIDController(0.011, 0, 0);
+    private TurretPIDController turretPID = new TurretPIDController(0.0075, 0, 0);
     public double currentAngle = 0;
     private double encoderRotationsPerTurretRotation = 5;
     //private TouchSensor magnetSensor;
@@ -25,7 +25,7 @@ public class Turret {
 
     class TurretPIDController extends PIDController{
 
-        public double secondaryP = 0.025;
+        public double secondaryP = 0.013;
         public double secondaryPThreshold = 8;
 
 

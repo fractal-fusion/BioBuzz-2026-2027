@@ -49,7 +49,7 @@ public class testOpmode extends LinearOpMode {
         Shooter shooter = new Shooter(this);
         Drivetrain drivetrain = new Drivetrain( this);
         Intake intake = new Intake(this);
-//        Turret turret = new Turret(this);
+        Turret turret = new Turret(this);
 
 //        testServo1 = hardwareMap.get(CRServo.class, testServo1Name);
 //        testServo2 = hardwareMap.get(CRServo.class, testServo2Name);
@@ -71,48 +71,48 @@ public class testOpmode extends LinearOpMode {
         if (isStopRequested()) return;
 
         while (opModeIsActive()){
-            drivetrain.drive(gamepad1);
-            drivetrain.updateIMU();
-            if(gamepad1.x){
-                drivetrain.resetIMU();
-            }
+//            drivetrain.drive(gamepad1);
+//            drivetrain.updateIMU();
+//            if(gamepad1.x){
+//                drivetrain.resetIMU();
+//            }
+//
+//
+//            shooter.toggleShooter(gamepad2);
+//            shooter.updateGamepad(gamepad2);
+//            if(gamepad2.a){
+//                if(shooter.isOn()){
+//                    intake.intakePollenShooting();
+//                }
+//                else{
+//                    intake.intakePollen();
+//                }
+//            }
+//            else{
+//                intake.turnOffPollen();
+//            }
+//
+//
+//            if (shooter.isOn()){
+//                shooter.setTargetRPM(1800);
+//                shooter.updateShooterVelocity();
+//            }
+//            else{
+//                shooter.setTargetRPM(0);
+//                shooter.updateShooterVelocity();
+//            }
+//
+//            joinedTelemetry.addData("current voltage", shooter.getVoltage());
+//            joinedTelemetry.addData("target velocity", shooter.currentTargetRPMTicksPerSecond);
+//            joinedTelemetry.addData("current velocity", shooter.shooterLeftGetVelocity());
 
-
-            shooter.toggleShooter(gamepad2);
-            shooter.updateGamepad(gamepad2);
-            if(gamepad2.a){
-                if(shooter.isOn()){
-                    intake.intakePollenShooting();
-                }
-                else{
-                    intake.intakePollen();
-                }
-            }
-            else{
-                intake.turnOffPollen();
-            }
-
-
-            if (shooter.isOn()){
-                shooter.setTargetRPM(1800);
-                shooter.updateShooterVelocity();
-            }
-            else{
-                shooter.setTargetRPM(0);
-                shooter.updateShooterVelocity();
-            }
-
-            joinedTelemetry.addData("current voltage", shooter.getVoltage());
-            joinedTelemetry.addData("target velocity", shooter.currentTargetRPMTicksPerSecond);
-            joinedTelemetry.addData("current velocity", shooter.shooterLeftGetVelocity());
-
-//            turret.updateCurrentAngle();
-//            turret.spinToTargetAngle(180);
+            turret.updateCurrentAngle();
+            turret.spinToTargetAngle(180);
 //            turret.testTurn(gamepad1);
 
-//            telemetry.addData("current angle", turret.getCurrentAngle());
-//            telemetry.addData("bearing degrees",  180-turret.getCurrentAngle());
-//            telemetry.update();
+            joinedTelemetry.addData("current angle", turret.getCurrentAngle());
+            joinedTelemetry.addData("bearing degrees",  180-turret.getCurrentAngle());
+            joinedTelemetry.update();
 //            drivetrain.drive(gamepad1);
 
 //            if (gamepad1.a){
@@ -232,10 +232,10 @@ public class testOpmode extends LinearOpMode {
 //            testServo.setPosition(testPosition);
 //            testServo2.setPosition(testPosition);
 
-            joinedTelemetry.addData("servopos:", testPosition);
+//            joinedTelemetry.addData("servopos:", testPosition);
             //telemetry.addData("shooter regression velocity:", shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose())) + Shooter.REGRESSION_RPM_OFFSET);
             //telemetry.addData("shooter regression hood:", shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(new Pose(52.72, 131.5), drivetrain.getCurrentGoalPose()) + Shooter.HOOD_OFFSET));
-            joinedTelemetry.update();
+//            joinedTelemetry.update();
 
         }
     }
