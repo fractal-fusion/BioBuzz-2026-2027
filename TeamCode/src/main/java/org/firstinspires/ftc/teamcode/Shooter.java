@@ -2,19 +2,15 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
-import android.hardware.Sensor;
-
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.TouchSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.Range;
 
@@ -44,13 +40,13 @@ public class Shooter {
     public static double LOWER_THRESHOLD_RPM_OFFSET = 80;
 
     //.setVelocity PIDF values
-    public static double P = 25;
+    public static double P = 100;
     public static double I = 0;
     public static double D = 0;
     public static double F = 12;
 
     //TODO: TUNE THE KV AND KS VALUES BELOW
-    public PIDController shooterPID = new PIDController(0, 0 ,0, 0,0);
+    public PIDController shooterPID = new PIDController(0.05, 0 ,0, 0.0045477,0.5);
 
     //gate variables
     public static double GATE_OPEN_POSITION = 0.17;
@@ -108,7 +104,7 @@ public class Shooter {
         shooterRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooterLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-
+//
 //        ((DcMotorEx) shooterLeft).setVelocityPIDFCoefficients(P, I, D, F);
 //        ((DcMotorEx) shooterRight).setVelocityPIDFCoefficients(P, I, D, F);
     }
@@ -157,14 +153,14 @@ public class Shooter {
         }
     }
 
-    public double getVoltage(){
+    public double getRobotVoltage(){
         return voltageLowPassFilter.filter(voltageSensor.getVoltage());
 //        return voltageSensor.getVoltage();
     }
 
     public void setVoltage(double targetVoltage){
-        shooterRight.setPower(targetVoltage/getVoltage());
-        shooterLeft.setPower(targetVoltage/getVoltage());
+        shooterRight.setPower(targetVoltage/ getRobotVoltage());
+        shooterLeft.setPower(targetVoltage/ getRobotVoltage());
     }
 
     public void turnOnShooterPower()

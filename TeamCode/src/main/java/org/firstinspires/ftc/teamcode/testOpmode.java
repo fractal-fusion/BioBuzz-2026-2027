@@ -67,10 +67,17 @@ public class testOpmode extends LinearOpMode {
 //        testServo.setDirection(Servo.Direction.REVERSE);
 
 
+        turret.resetRotation();
+
         waitForStart();
         if (isStopRequested()) return;
 
         while (opModeIsActive()){
+            joinedTelemetry.addData("target rpm", 1640);
+            joinedTelemetry.addData("rpm", shooter.shooterLeftGetVelocity() *  Shooter.TICKS_PER_SECOND_TO_RPM * (1/Shooter.SHOOTER_GEAR_REDUCTION));
+            joinedTelemetry.addData("voltage", shooter.getRobotVoltage());
+            joinedTelemetry.update();
+
 //            drivetrain.drive(gamepad1);
 //            drivetrain.updateIMU();
 //            if(gamepad1.x){
@@ -78,36 +85,35 @@ public class testOpmode extends LinearOpMode {
 //            }
 //
 //
-//            shooter.toggleShooter(gamepad2);
-//            shooter.updateGamepad(gamepad2);
-//            if(gamepad2.a){
-//                if(shooter.isOn()){
-//                    intake.intakePollenShooting();
-//                }
-//                else{
-//                    intake.intakePollen();
-//                }
-//            }
-//            else{
-//                intake.turnOffPollen();
-//            }
+            shooter.toggleShooter(gamepad2);
+            shooter.updateGamepad(gamepad2);
+            if(gamepad2.a){
+                if(shooter.isOn()){
+                    intake.intakePollenShooting();
+                }
+                else{
+                    intake.intakePollen();
+                }
+            }
+            else{
+                intake.turnOffPollen();
+            }
 //
 //
-//            if (shooter.isOn()){
-//                shooter.setTargetRPM(1800);
-//                shooter.updateShooterVelocity();
-//            }
-//            else{
-//                shooter.setTargetRPM(0);
-//                shooter.updateShooterVelocity();
-//            }
+            if (shooter.isOn()){
+                shooter.setTargetRPM(1640);
+                shooter.updateShooterVelocity();
+            }
+            else{
+                shooter.setTargetRPM(0);
+                shooter.updateShooterVelocity();
+            }
 //
 //            joinedTelemetry.addData("current voltage", shooter.getVoltage());
 //            joinedTelemetry.addData("target velocity", shooter.currentTargetRPMTicksPerSecond);
 //            joinedTelemetry.addData("current velocity", shooter.shooterLeftGetVelocity());
 
 
-            turret.setPower(-0.095);
 //            turret.updateCurrentAngle();
 //            turret.spinToTargetAngle(180);
 //            turret.testTurn(gamepad1);

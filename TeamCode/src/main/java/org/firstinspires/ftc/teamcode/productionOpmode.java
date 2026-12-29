@@ -30,6 +30,7 @@ public class productionOpmode extends LinearOpMode {
         Shooter shooter = new Shooter(this);
         Drivetrain drivetrain = new Drivetrain( this);
         Turret turret = new Turret(this);
+        IndicatorLight light = new IndicatorLight(this);
 
         //initialize follower
         Follower follower = Constants.create(hardwareMap);
@@ -89,6 +90,8 @@ public class productionOpmode extends LinearOpMode {
             intake.toggleRampMode(gamepad2);
             shooter.toggleShooter(gamepad2);
             if (gamepad2.a){
+                //don't run the intake if its full (disabled)
+//                if(!intake.getFull()){
                 if (!shooter.isOn()) {
                     intake.intakePollen();
                 }
@@ -96,6 +99,9 @@ public class productionOpmode extends LinearOpMode {
                     intake.intakePollenShooting();
                 }
             }
+//                else{
+//                    intake.turnOffPollen();
+//                }
             else if (gamepad2.b){
                 intake.outtakePollen();
             }
@@ -150,6 +156,17 @@ public class productionOpmode extends LinearOpMode {
                     drivetrain.calculatePollenShooterPose(follower.pose(), Shooter.POLLEN_X_OFFSET, Shooter.POLLEN_Y_OFFSET)
             );
             turret.spinToTargetAngle(targetAngle);
+
+            //light
+            if(intake.getFull()){
+                light.setIndicatorLight(IndicatorLight.INDICATOR_LIGHT_YELLOW);
+            }
+            else{
+                light.setIndicatorLight(IndicatorLight.INDICATOR_LIGHT_OFF);
+            }
+
+
+
             joinedTelemetry.addData("turret bearing", turret.normalizeAngle(targetAngle - turret.getCurrentAngle()));
             //telemetry
             joinedTelemetry.addData("servopos:", testPosition);
@@ -191,6 +208,7 @@ public class productionOpmode extends LinearOpMode {
 
             //intake updates
             intake.updateGamepad(gamepad2);
+            intake.updateFull();
 
             //drivetrain updates
             drivetrain.updateCurrentGoalPose(follower.pose());

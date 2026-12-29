@@ -15,9 +15,12 @@ public class Turret {
     public CRServo turretRight;
     public DcMotorEx turretEncoder;
 
+    private TouchSensor limitSwitch;
+
 
     //0.0075
     private TurretPIDController turretPID = new TurretPIDController(0.004, 0, 0, 0.03);
+    public double zeroTurretPower = -0.13;
     public double currentAngle = 0;
     private double encoderRotationsPerTurretRotation = 5;
     //private TouchSensor magnetSensor;
@@ -84,11 +87,14 @@ public class Turret {
         turretRight = opMode.hardwareMap.get(CRServo.class, "rightturret");
         turretEncoder = opMode.hardwareMap.get(DcMotorEx.class, "transfer"); //shares an encoder port with this motor
 
+        limitSwitch = opMode.hardwareMap.get(TouchSensor.class, "limitswitch");
+
         turretLeft.setDirection(CRServo.Direction.REVERSE);
         turretRight.setDirection(CRServo.Direction.REVERSE);
 
         turretEncoder.setDirection(DcMotorSimple.Direction.REVERSE);
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
 
         //create sensors
         //magnetSensor = opMode.hardwareMap.get(TouchSensor.class, "magnetsensor");
@@ -126,6 +132,11 @@ public class Turret {
     }
 
     public void resetRotation(){
+        while (!limitSwitch.isPressed()){
+            setPower(zeroTurretPower);
+        }
+
+        setPower(0);
         currentAngle = 0;
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
