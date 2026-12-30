@@ -29,7 +29,7 @@ public class productionOpmode extends LinearOpMode {
         Intake intake = new Intake(this);
         Shooter shooter = new Shooter(this);
         Drivetrain drivetrain = new Drivetrain( this);
-        Turret turret = new Turret(this);
+//        Turret turret = new Turret(this);
         IndicatorLight light = new IndicatorLight(this);
 
         //initialize follower
@@ -112,13 +112,13 @@ public class productionOpmode extends LinearOpMode {
             //SHOOTER VELOCITY LOGIC
             if (shooter.isOn()){
                 //TODO: comment this to turn on regression
-//                shooter.setTargetRPM(Shooter.staticRPM);
+                shooter.setTargetRPM(Shooter.staticRPM);
 
   //             TODO: uncomment this to turn on regression
 //                shooter.setTargetRPM(shooter.calculateRPMRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
 //                shooter.setHoodPosition(shooter.calculateHoodRegression(drivetrain.calculateOdoGoalDistance(follower.pose(), drivetrain.getCurrentGoalPose())));
 
-//                shooter.updateShooterVelocity();
+                shooter.updateShooterVelocity();
             }
             else {
 //                TODO: uncomment this to turn on regression
@@ -127,7 +127,8 @@ public class productionOpmode extends LinearOpMode {
 //                shooter.updateShooterVelocity();
 
                 //TODO: comment this to turn on regression
-//                shooter.turnOff();
+                shooter.setTargetRPM(0);
+                shooter.updateShooterVelocity();
 
                 shooter.setGatePosition(Shooter.GATE_CLOSED_POSITION);
             }
@@ -150,12 +151,12 @@ public class productionOpmode extends LinearOpMode {
 //            shooter.setHoodPosition(testPosition);
 
             //TURRETTT
-            turret.updateCurrentAngle();
-            double targetAngle = turret.getTargetAngle(
-                    drivetrain.getCurrentAutoAlignGoalPose(),
-                    drivetrain.calculatePollenShooterPose(follower.pose(), Shooter.POLLEN_X_OFFSET, Shooter.POLLEN_Y_OFFSET)
-            );
-            turret.spinToTargetAngle(targetAngle);
+//            turret.updateCurrentAngle();
+//            double targetAngle = turret.getTargetAngle(
+//                    drivetrain.getCurrentAutoAlignGoalPose(),
+//                    drivetrain.calculatePollenShooterPose(follower.pose(), Shooter.POLLEN_X_OFFSET, Shooter.POLLEN_Y_OFFSET)
+//            );
+//            turret.spinToTargetAngle(targetAngle);
 
             //light
             if(intake.getFull()){
@@ -167,11 +168,12 @@ public class productionOpmode extends LinearOpMode {
 
 
 
-            joinedTelemetry.addData("turret bearing", turret.normalizeAngle(targetAngle - turret.getCurrentAngle()));
+//            joinedTelemetry.addData("turret bearing", turret.normalizeAngle(targetAngle - turret.getCurrentAngle()));
             //telemetry
             joinedTelemetry.addData("servopos:", testPosition);
 
-            joinedTelemetry.addData("shooter velocity", shooter.shooterLeftGetVelocity());
+            joinedTelemetry.addData("target rpm", Shooter.staticRPM);
+            joinedTelemetry.addData("rpm", shooter.shooterLeftGetVelocity() *  Shooter.TICKS_PER_SECOND_TO_RPM * (1/Shooter.SHOOTER_GEAR_REDUCTION));
 
             //TODO: comment this to see regression velocity
 //            joinedTelemetry.addData("target velocity", Shooter.staticRPM * Shooter.SHOOTER_GEAR_REDUCTION);

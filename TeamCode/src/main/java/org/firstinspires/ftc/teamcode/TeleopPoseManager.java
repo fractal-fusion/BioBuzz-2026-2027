@@ -45,7 +45,7 @@ public class TeleopPoseManager {
     public static double RED_UPWARDS_GOAL_X = 57.75;
     public static double RED_UPWARDS_GOAL_Y = 85.75;
 
-    public static double RED_AUTOALIGN_UPWARDS_GOAL_X = 57.75;
+    public static double RED_AUTOALIGN_UPWARDS_GOAL_X = 55.25;
     public static double RED_AUTOALIGN_UPWARDS_GOAL_Y = 88.5;
 
     public static Pose RED_UPWARDS_GOAL_POSITION = poseFactory.of(RED_UPWARDS_GOAL_X, RED_UPWARDS_GOAL_Y, 0);

@@ -66,14 +66,6 @@ public class Intake {
         pollenIntake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         pollenTransfer.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-
-
-
-
-
-
-
-
         rampLeft = opMode.hardwareMap.get(Servo.class, "flowerrampleft");
         rampRight = opMode.hardwareMap.get(Servo.class, "flowerrampright");
 

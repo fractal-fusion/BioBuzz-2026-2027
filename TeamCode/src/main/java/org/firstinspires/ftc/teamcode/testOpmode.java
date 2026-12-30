@@ -3,11 +3,14 @@ package org.firstinspires.ftc.teamcode;
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.JoinedTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import java.util.List;
 
 @Configurable
 @TeleOp(name = "testOpmode")
@@ -66,8 +69,13 @@ public class testOpmode extends LinearOpMode {
 
 //        testServo.setDirection(Servo.Direction.REVERSE);
 
+        //enable bulk caching
+        List<LynxModule> allHubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : allHubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
+        }
 
-        turret.resetRotation();
+//        turret.resetRotation();
 
         waitForStart();
         if (isStopRequested()) return;
@@ -101,10 +109,12 @@ public class testOpmode extends LinearOpMode {
 //
 //
             if (shooter.isOn()){
+                shooter.setGatePosition(Shooter.GATE_OPEN_POSITION);
                 shooter.setTargetRPM(1640);
                 shooter.updateShooterVelocity();
             }
             else{
+                shooter.setGatePosition(Shooter.GATE_CLOSED_POSITION);
                 shooter.setTargetRPM(0);
                 shooter.updateShooterVelocity();
             }

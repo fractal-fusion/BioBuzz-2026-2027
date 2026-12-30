@@ -23,7 +23,7 @@ public class Shooter {
     private VoltageSensor voltageSensor;
     LowPassFilter voltageLowPassFilter = new LowPassFilter(0.5);
 
-    public static double staticRPM = 1935;
+    public static double staticRPM = 1595;
     private Servo gate;
     private Servo hood;
     private boolean isOn = false;
@@ -46,7 +46,7 @@ public class Shooter {
     public static double F = 12;
 
     //TODO: TUNE THE KV AND KS VALUES BELOW
-    public PIDController shooterPID = new PIDController(0.05, 0 ,0, 0.0045477,0.5);
+    public PIDController shooterPID = new PIDController(0.045, 0 ,0, 0.00449024,0.5);
 
     //gate variables
     public static double GATE_OPEN_POSITION = 0.17;
@@ -159,8 +159,9 @@ public class Shooter {
     }
 
     public void setVoltage(double targetVoltage){
-        shooterRight.setPower(targetVoltage/ getRobotVoltage());
-        shooterLeft.setPower(targetVoltage/ getRobotVoltage());
+        double power = targetVoltage/getRobotVoltage();
+        shooterRight.setPower(power);
+        shooterLeft.setPower(power);
     }
 
     public void turnOnShooterPower()

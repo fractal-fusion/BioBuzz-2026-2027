@@ -92,8 +92,12 @@ public class Turret {
         turretLeft.setDirection(CRServo.Direction.REVERSE);
         turretRight.setDirection(CRServo.Direction.REVERSE);
 
-        turretEncoder.setDirection(DcMotorSimple.Direction.REVERSE);
-        turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        //zero turret on init
+        resetRotation();
+
+//        turretEncoder.setDirection(DcMotorSimple.Direction.REVERSE);
+        turretEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
 
 
         //create sensors
@@ -115,7 +119,7 @@ public class Turret {
     }
 
     public void updateCurrentAngle(){
-        currentAngle = ((((turretEncoder.getCurrentPosition() / (4000 * encoderRotationsPerTurretRotation)) * 360) % 360) + 360) % 360;
+        currentAngle = ((((-turretEncoder.getCurrentPosition() / (4000 * encoderRotationsPerTurretRotation)) * 360) % 360) + 360) % 360;
     }
 
     public double getCurrentAngle(){
