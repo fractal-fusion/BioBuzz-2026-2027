@@ -58,103 +58,93 @@ public class blueAutoDepot extends LinearOpMode {
     public static double SECOND_FLOWER_WAIT_TIME_MS = 750;
     public static double FIRST_FLOWER_DROP_RAMP_WAIT_TIME_MS = 300;
 
-    private final Pose start = poseFactory.of(55, 11.26, 90);
-    private final Pose intakeDepot = poseFactory.of(0, 9.0866, 90);
-    private final Pose intakeDepotControl1 = poseFactory.of(0, 28.3869, 0);
+    private final Pose start = poseFactory.of(55, 11.26, 0);
+    private final Pose goToIntakeDepot = poseFactory.of(0, 9.0866, 90);
+    private final Pose goToIntakeDepotControl1 = poseFactory.of(0, 28.3869, 0);
     private final Pose goToShootDepot = poseFactory.of(SECOND_SHOOT_X, SECOND_SHOOT_Y, SHOOT_SECOND_FLOWER_ANGLE);
-    private final Pose goToShootDepotControl1 = poseFactory.of(27.683, 21.1185, 0);
-    private final Pose goToShootDepotControl2 = poseFactory.of(0, 139.11, 0);
-    private final Pose goToShootDepotControl3 = poseFactory.of(56.9043, 116.0123, 0);
-    private final Pose goToShootDepotSegment1Start = poseFactory.of(59.98, 133.67, 0);
-    private final Pose goToShootDepotSegment1End = poseFactory.of(59.98, 133.67, SHOOT_SECOND_FLOWER_ANGLE);
-    private final Pose goToIntakeFirstFlowerStart = poseFactory.of(56, 11.26, 90);
-    private final Pose goToIntakeFirstFlowerControl1 = poseFactory.of(7.36, 97.56, 0);
-    private final Pose goToIntakeFirstFlowerSegment1Start = poseFactory.of(15.7542, 48.6489, SHOOT_SECOND_FLOWER_ANGLE);
-    private final Pose goToIntakeFirstFlowerSegment1End = poseFactory.of(15.7542, 48.6489, 0);
-    private final Pose goToIntakeFirstFlower = poseFactory.of(17.2658, FIRST_FLOWER_Y, 0);
-    private final Pose intakeFirstFlower = poseFactory.of(FIRST_FLOWER_X, FIRST_FLOWER_Y, 0);
-    private final Pose shimmeyBackFirstFlower = poseFactory.of(FIRST_FLOWER_X + SHIMMY_OFFSET_BACKWARD, FIRST_FLOWER_Y, 0);
-    private final Pose shimmeyForwardFirstFlower = poseFactory.of(FIRST_FLOWER_X - SHIMMY_OFFSET_FORWARD_FIRST_FLOWER, FIRST_FLOWER_Y, 0);
-    private final Pose backUpFromFirstFlower = poseFactory.of(17.5657, 46.493, 0);
-    private final Pose goToShootFirstFlowerStart = poseFactory.of(17.5657, 46.493, 0);
-
+    private final Pose goToShootDepotControl1 = poseFactory.of(9.9955, 53.4613, 0);
+    private final Pose goToShootDepotControl2 = poseFactory.of(45.7864, 118.876, 0);
+    private final Pose goToShootDepotSegment2Start = poseFactory.of(52.72, 131.5, 0);
+    private final Pose goToShootDepotSegment2End = poseFactory.of(52.72, 131.5, SHOOT_SECOND_FLOWER_ANGLE);
+    private final Pose goToFirstFlower = poseFactory.of(FIRST_FLOWER_X, FIRST_FLOWER_Y, 0);
+    private final Pose goToFirstFlowerControl1 = poseFactory.of(18.9832, 91.4957, 0);
+    private final Pose goToFirstFlowerSegment2Start = poseFactory.of(17.2658, 50.6335, 0);
+    private final Pose goToFirstFlowerSegment2End = poseFactory.of(17.2658, 50.6335, 0);
+    private final Pose intakeFirstFlower = poseFactory.of(17.2658, FIRST_FLOWER_Y, 0);
+    private final Pose shimmyBackFirstFlower = poseFactory.of(FIRST_FLOWER_X + SHIMMY_OFFSET_BACKWARD, FIRST_FLOWER_Y,0);
+    private final Pose shimmyForwardFirstFlower = poseFactory.of(FIRST_FLOWER_X - SHIMMY_OFFSET_FORWARD_FIRST_FLOWER, FIRST_FLOWER_Y, 0);
+    private final Pose backUpFromFirstFlower = poseFactory.of(17.5657, 50.63, 0);
     private final Pose goToShootFirstFlower = poseFactory.of(SECOND_SHOOT_X, SECOND_SHOOT_Y, SHOOT_SECOND_FLOWER_ANGLE);
-    private final Pose goToShootFirstFlowerControl1 = poseFactory.of(28.4159, 53.9977, 0);
-    private final Pose goToShootFirstFlowerControl2 = poseFactory.of(0, 90.47, 0);
-    //    private final Pose backUpToShootFirstFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y, SECOND_FLOWER_ANGLE);
+    private final Pose goToShootFirstFlowerControl1 = poseFactory.of(13.2552, 80.9501, 0);
+    private final Pose goToShootFirstFlowerSegment2Start = poseFactory.of(52.72, 131.5, 0);
+    private final Pose goToShootFirstFlowerSegment2End = poseFactory.of(52.72, 131.5, SHOOT_SECOND_FLOWER_ANGLE);
+    private final Pose intakeSecondFlowerStart = poseFactory.of(52.72, 131.5, SHOOT_SECOND_FLOWER_ANGLE);
     private final Pose intakeSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y, 270);
-    private final Pose shimmeyBackSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y - SHIMMY_OFFSET_BACKWARD, 270);
-    private final Pose shimmeyForwardSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y + SHIMMY_OFFSET_FORWARD_SECOND_FLOWER, 270);
     private final Pose intakeSecondFlowerControl1 = poseFactory.of(48.2351, 111.8873, 0);
-    private final Pose goToShootSecondFlowerStart = poseFactory.of(49.1517, 130.1241, 270);
+    private final Pose shimmyBackSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y - SHIMMY_OFFSET_BACKWARD, 270);
+    private final Pose shimmyForwardSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y + SHIMMY_OFFSET_FORWARD_SECOND_FLOWER, 270);
+    private final Pose goToShootSecondFlowerStart = poseFactory.of(40.2, 132.1, 270);
     private final Pose goToShootSecondFlower = poseFactory.of(SECOND_SHOOT_X, SECOND_SHOOT_Y, SHOOT_SECOND_FLOWER_ANGLE);
     private final Pose goToShootSecondFlowerControl1 = poseFactory.of(52.0167, 119.8707, 0);
-    private final Pose park = poseFactory.of(10.232, 118.4468, 177.7608);
+    private final Pose park = poseFactory.of(10.232, 118.4468, 175.1916);
     private final Pose parkControl1 = poseFactory.of(52.0519, 114.9289, 0);
 
     //initialize paths from poses
 
     public Path goToIntakeDepot() {
-        return Paths.curve(start, intakeDepotControl1, intakeDepot).constant(intakeDepot);
+        return Paths.curve(start, goToIntakeDepotControl1, goToIntakeDepot).constant(goToIntakeDepot);
     }
 
     public Path goToShootDepot() {
-        return Paths.curve(intakeDepot, goToShootDepotControl1, goToShootDepotControl2, goToShootDepotControl3, goToShootDepot).heading(Interpolator.piecewise().until(1, Interpolator.linear(goToShootDepotSegment1Start, goToShootDepotSegment1End)));
+        return Paths.curve(goToIntakeDepot, goToShootDepotControl1, goToShootDepotControl2, goToShootDepot).heading(Interpolator.piecewise().until(0.8016, Interpolator.tangent).until(1, Interpolator.linear(goToShootDepotSegment2Start, goToShootDepotSegment2End)));
     }
 
     public Path goToIntakeFirstFlower() {
-        return Paths.curve(goToShootDepot, goToIntakeFirstFlowerControl1, goToIntakeFirstFlower).heading(Interpolator.piecewise().until(1, Interpolator.linear(goToIntakeFirstFlowerSegment1Start, goToIntakeFirstFlowerSegment1End)));
+        return Paths.curve(goToShootDepot, goToFirstFlowerControl1, goToFirstFlower).heading(Interpolator.piecewise().until(0.7989, Interpolator.tangent).until(1, Interpolator.linear(goToFirstFlowerSegment2Start, goToFirstFlowerSegment2End)));
     }
 
     public Path intakeFirstFlower() {
-        return Paths.line(goToIntakeFirstFlower, intakeFirstFlower).reverseTangent();
-    }
-
-    public Path shimmeyBackFirstFlower() {
-        return Paths.line(shimmeyForwardFirstFlower, shimmeyBackFirstFlower).constant(shimmeyBackFirstFlower).with(
-                Constants.foresightConfig.maxPathSpeed.at(0.9)
-        );
-    }
-
-    public Path shimmeyForwardFirstFlower() {
-        return Paths.line(shimmeyBackFirstFlower, shimmeyForwardFirstFlower).constant(shimmeyForwardFirstFlower);
+        return Paths.line(goToFirstFlower, intakeFirstFlower).constant(intakeFirstFlower);
     }
 
     public Path pushForwardFirstFlower() {
-        return Paths.line(intakeFirstFlower, shimmeyForwardFirstFlower).constant(shimmeyForwardFirstFlower);
+        return Paths.line(intakeFirstFlower, shimmyForwardFirstFlower).constant(shimmyForwardFirstFlower);
+    }
+
+    public Path shimmeyBackFirstFlower() {
+        return Paths.line(shimmyForwardFirstFlower, shimmyBackFirstFlower).constant(shimmyBackFirstFlower);
+    }
+
+    public Path shimmeyForwardFirstFlower() {
+        return Paths.line(shimmyBackFirstFlower, shimmyForwardFirstFlower).constant(shimmyForwardFirstFlower);
     }
 
     public Path backUpFromFirstFlower() {
-        return Paths.line(intakeFirstFlower, backUpFromFirstFlower).tangent();
+        return Paths.line(shimmyForwardFirstFlower, backUpFromFirstFlower).tangent();
     }
 
     public Path goToShootFirstFlower() {
-        return Paths.curve(goToShootFirstFlowerStart, goToShootFirstFlowerControl1, goToShootFirstFlowerControl2, goToShootFirstFlower).linear(goToShootFirstFlowerStart, goToShootFirstFlower);
+        return Paths.curve(backUpFromFirstFlower, goToShootFirstFlowerControl1, goToShootFirstFlower).heading(Interpolator.piecewise().until(0.8, Interpolator.tangent).until(1, Interpolator.linear(goToShootFirstFlowerSegment2Start, goToShootFirstFlowerSegment2End)));
     }
 
-    //    public Path backUpToShootFirstFlower() {
-//        return Paths.line(goToShootFirstFlower, backUpToShootFirstFlower).constant(backUpToShootFirstFlower);
-//    }
     public Path intakeSecondFlower() {
-        return Paths.curve(goToShootFirstFlower, intakeSecondFlowerControl1, intakeSecondFlower).constant(intakeSecondFlower);
-    }
-    public Path shimmeyBackSecondFlower() {
-        return Paths.line(shimmeyForwardSecondFlower, shimmeyBackSecondFlower).constant(shimmeyBackSecondFlower).with(
-                Constants.foresightConfig.maxPathSpeed.at(0.9)
-        );
-    }
-
-    public Path shimmeyForwardSecondFlower() {
-        return Paths.line(shimmeyBackSecondFlower, shimmeyForwardSecondFlower).constant(shimmeyForwardSecondFlower);
+        return Paths.curve(intakeSecondFlowerStart, intakeSecondFlowerControl1, intakeSecondFlower).linear(intakeSecondFlowerStart, intakeSecondFlower);
     }
 
     public Path pushForwardSecondFlower() {
-        return Paths.line(intakeSecondFlower, shimmeyForwardSecondFlower).constant(shimmeyForwardSecondFlower);
+        return Paths.line(intakeSecondFlower, shimmyForwardSecondFlower).constant(shimmyForwardSecondFlower);
+    }
+
+    public Path shimmeyBackSecondFlower() {
+        return Paths.line(shimmyForwardSecondFlower, shimmyBackSecondFlower).constant(shimmyBackSecondFlower);
+    }
+
+    public Path shimmeyForwardSecondFlower() {
+        return Paths.line(shimmyBackSecondFlower, shimmyForwardSecondFlower).constant(shimmyForwardSecondFlower);
     }
 
     public Path goToShootSecondFlower() {
-        return Paths.curve(goToShootSecondFlowerStart, goToShootSecondFlowerControl1, goToShootSecondFlower).linear(goToShootSecondFlowerStart, goToShootSecondFlower)
-                .with(Constants.foresightConfig.maxPathSpeed.at(0.9));
+        return Paths.curve(goToShootSecondFlowerStart, goToShootSecondFlowerControl1, goToShootSecondFlower).linear(goToShootSecondFlowerStart, goToShootSecondFlower);
     }
 
     public Path park() {
@@ -240,7 +230,6 @@ public class blueAutoDepot extends LinearOpMode {
                                 follow(follower, backUpFromFirstFlower()),
                                 follow(follower, goToShootFirstFlower()),
                                 intake.turnOffIntake(),
-                                //            follow(follower, backUpToShootFirstFlower()),
 
                                 //shoot first flower
                                 shooter.setRPM(2180),

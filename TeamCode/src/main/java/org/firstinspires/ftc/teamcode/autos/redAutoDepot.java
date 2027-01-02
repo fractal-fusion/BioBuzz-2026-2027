@@ -80,7 +80,6 @@ public class redAutoDepot extends LinearOpMode {
     private final Pose goToShootFirstFlower = poseFactory.of(SECOND_SHOOT_X, SECOND_SHOOT_Y, SHOOT_SECOND_FLOWER_ANGLE);
     private final Pose goToShootFirstFlowerControl1 = poseFactory.of(28.4159, 53.9977, 0);
     private final Pose goToShootFirstFlowerControl2 = poseFactory.of(0, 90.47, 0);
-    //    private final Pose backUpToShootFirstFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y, SECOND_FLOWER_ANGLE);
     private final Pose intakeSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y, 270);
     private final Pose shimmeyBackSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y - SHIMMY_OFFSET_BACKWARD, 270);
     private final Pose shimmeyForwardSecondFlower = poseFactory.of(SECOND_FLOWER_X, SECOND_FLOWER_Y + SHIMMY_OFFSET_FORWARD_SECOND_FLOWER, 270);
